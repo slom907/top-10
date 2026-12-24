@@ -2,655 +2,654 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لقطة - لعبة التحدي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10182b">
+<title>لُقطة | تحدّى أصدقاءك</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#0b1220;
+ --surface:#121e32;
+ --surface2:#192943;
+ --surface3:#213550;
+ --cyan:#45d9f5;
+ --blue:#3989ff;
+ --purple:#9b83ff;
+ --green:#42e5ae;
+ --red:#ff637d;
+ --gold:#ffd166;
+ --white:#f4f8ff;
+ --muted:#91a5c2;
+ --border:rgba(115,160,210,.17);
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#30204f,#100d20 65%);color:#fff;font-family:Tahoma,Arial;min-height:100vh}
-.app{max-width:850px;margin:auto;padding:15px}
-header{text-align:center;padding:22px}
-.logo{font-size:48px;font-weight:bold;color:#ffc857}
-.sub{color:#aaa3bd;margin-top:8px}
-.panel{background:#1c1731;border:1px solid #ffffff18;border-radius:20px;padding:18px;margin:14px 0}
-h2{color:#ffc857;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.choice{background:#292340;color:white;padding:13px;border:1px solid #ffffff20;border-radius:13px;text-align:right}
-.choice.selected{border:2px solid #ffc857;background:#45345c}
-input,select{width:100%;padding:13px;background:#100d20;color:white;border:1px solid #ffffff30;border-radius:11px;margin:7px 0;font:inherit}
-button{cursor:pointer;font:inherit}
-.primary{background:linear-gradient(110deg,#8055e8,#a46cf0);color:white;padding:14px;border:0;border-radius:13px;width:100%;margin-top:10px;font-weight:bold}
-.secondary{background:#302747;color:white;border:0;padding:12px;border-radius:11px}
+body{
+ margin:0;min-height:100vh;color:var(--white);
+ font-family:'Cairo',Tahoma,Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 0%,rgba(48,121,190,.19),transparent 42%),
+ radial-gradient(ellipse at 90% 30%,rgba(116,77,190,.13),transparent 38%),
+ var(--bg);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{
+ outline:2px solid var(--cyan);outline-offset:3px
+}
+.container{width:min(1000px,94%);margin:auto;padding:25px 0 45px}
+header{text-align:center;margin:5px 0 27px}
+.brand{
+ display:inline-flex;align-items:center;justify-content:center;gap:12px;
+}
+.logo-icon{
+ width:58px;height:58px;border-radius:19px;
+ display:grid;place-items:center;font-size:29px;
+ background:linear-gradient(140deg,#49ddf5,#388bff);
+ color:#071625;box-shadow:0 8px 35px #39c9f555;
+}
+.logo{font-size:43px;font-weight:900;letter-spacing:-2px}
+.logo span{color:var(--cyan)}
+.subtitle{color:var(--muted);font-size:14px;margin-top:5px}
+.section-title{
+ display:flex;align-items:center;gap:10px;
+ font-size:18px;font-weight:800;margin:0 0 17px;
+}
+.section-title .symbol{
+ width:34px;height:34px;border-radius:11px;
+ display:grid;place-items:center;background:#263d59;color:var(--cyan)
+}
+.panel{
+ background:linear-gradient(145deg,rgba(25,41,65,.96),rgba(16,29,48,.98));
+ border:1px solid var(--border);border-radius:22px;
+ padding:21px;margin:15px 0;
+ box-shadow:0 15px 45px #0002;
+}
+.hero{
+ position:relative;overflow:hidden;padding:28px;
+ background:linear-gradient(120deg,#16324c,#182644 65%,#29234b);
+ border:1px solid #3e6385;
+}
+.hero:after{
+ content:"";position:absolute;width:230px;height:230px;
+ background:#48d9f51b;border-radius:50%;left:-70px;top:-100px;
+ filter:blur(3px)
+}
+.hero h2{font-size:25px;margin:0 0 6px}
+.hero p{color:#b6c9df;margin:0;font-size:14px}
+.hero-tag{
+ display:inline-block;background:#45d9f51b;color:var(--cyan);
+ border:1px solid #45d9f544;border-radius:30px;
+ padding:5px 12px;font-size:12px;margin-bottom:12px
+}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.choice{
+ color:var(--white);background:var(--surface2);
+ border:1px solid var(--border);border-radius:17px;
+ padding:17px 12px;text-align:right;
+ transition:.2s;position:relative;overflow:hidden;
+}
+.choice:hover{transform:translateY(-3px);border-color:#54d5ef88}
+.choice.selected{
+ background:linear-gradient(140deg,#183d59,#25355b);
+ border:1px solid var(--cyan);
+ box-shadow:0 0 0 2px #45d9f51a,0 8px 22px #35bce51a;
+}
+.choice.selected:after{
+ content:"✓";position:absolute;left:12px;top:12px;
+ width:23px;height:23px;border-radius:50%;
+ background:var(--cyan);color:#071625;display:grid;place-items:center;
+ font-size:13px;font-weight:bold;
+}
+.choice-icon{font-size:25px;display:block;margin-bottom:7px}
+.choice strong{display:block;font-size:15px}
+.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.extras{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.extra{
+ display:flex;align-items:center;gap:10px;text-align:right;
+ border-radius:13px;padding:12px;
+ background:#14233a;border:1px solid var(--border);
+ color:var(--white);transition:.2s;
+}
+.extra.selected{border-color:var(--purple);background:#322c59}
+.extra .extra-icon{font-size:21px}
+.extra small{display:block;color:var(--muted);font-size:11px}
+.field{margin:13px 0}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+input,select{
+ width:100%;background:#0c1729;color:white;
+ border:1px solid #314863;border-radius:12px;
+ padding:13px 14px;outline:none;
+}
+input:focus,select:focus{border-color:var(--cyan)}
+select option{background:#14233a}
+.row-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.primary{
+ border:0;border-radius:14px;padding:15px 18px;width:100%;
+ background:linear-gradient(110deg,var(--cyan),#4b9dff);
+ color:#071625;font-weight:900;font-size:16px;
+ box-shadow:0 8px 24px #45d9f529;transition:.2s;
+}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn{
+ background:#20334d;color:var(--white);border:1px solid var(--border);
+ border-radius:13px;padding:11px 14px;transition:.2s;
+}
+.btn:hover{border-color:var(--cyan);background:#28415e}
+.btn:disabled,.primary:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
-.muted{color:#aaa3bd;font-size:13px}
-.teamgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.team{background:#292340;padding:12px;border-radius:13px;text-align:center}
-.team.active{outline:2px solid #ffc857;background:#403252}
-.score{font-size:26px;color:#ffc857;font-weight:bold}
-.timer{text-align:center;font-size:45px;color:#ffc857;font-weight:bold}
-.question{text-align:center;font-size:23px;line-height:1.7;margin:20px 0}
-.notice{text-align:center;color:#ffc857;min-height:30px;margin:12px 0;font-weight:bold}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-.actions button{background:#392d55;color:white;padding:12px;border:0;border-radius:11px}
-.result{background:#292340;padding:13px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}
-.turn-label{text-align:center;color:#ffc857;margin:12px 0;font-weight:bold}
-.answer-box{display:flex;gap:8px;margin-top:15px}
-.answer-box input{margin:0;flex:1;min-width:0}
-.answer-box button{background:#ffc857;color:#241600;border:0;border-radius:11px;padding:0 20px;font-weight:bold}
-.progress{height:9px;background:#100d20;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;width:0;background:#ffc857;transition:width .3s}
-.found-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.found-item{background:#205d48;color:white;padding:8px 11px;border-radius:10px;font-size:13px}
-.feedback{padding:12px;border-radius:11px;text-align:center;margin-top:10px;min-height:42px;background:#292340}
-.feedback.good{background:#205d48;color:#fff}
-.feedback.bad{background:#71343d;color:#fff}
-.small-btn{font-size:13px}
-@media(max-width:520px){
- .grid{grid-template-columns:1fr}
- .logo{font-size:40px}
- .question{font-size:20px}
- .answer-box button{padding:0 13px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.pill{
+ border:1px solid #45d9f533;background:#19364e;color:var(--cyan);
+ padding:8px 13px;border-radius:30px;font-size:12px;font-weight:800
+}
+.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}
+.team{
+ background:linear-gradient(150deg,#1b2e49,#14233a);
+ border:1px solid var(--border);border-radius:16px;
+ text-align:center;padding:13px 6px;transition:.2s;min-width:0;
+}
+.team.active{
+ border:1px solid var(--cyan);
+ box-shadow:0 0 18px #45d9f51b;
+ background:linear-gradient(150deg,#234a63,#1b2b4b);
+}
+.team-name{font-size:12px;color:#d8e7f8;overflow-wrap:anywhere}
+.team-score{font-size:24px;font-weight:900;color:var(--cyan);margin-top:4px}
+.team-unit{font-size:10px;color:var(--muted)}
+.question-card{
+ text-align:center;border:1px solid #41658b;
+ border-radius:22px;padding:25px 15px;
+ background:
+ radial-gradient(circle at 50% 0%,#2e5274aa,transparent 65%),
+ linear-gradient(150deg,#192c48,#111d32);
+}
+.question-label{font-size:12px;color:var(--cyan);font-weight:800}
+.question-card h2{font-size:24px;line-height:1.8;margin:13px 0 20px}
+.timer-wrap{
+ width:82px;height:82px;margin:0 auto 13px;
+ border-radius:50%;display:grid;place-items:center;
+ background:conic-gradient(var(--cyan) 100%,#263c55 0);
+ position:relative;
+}
+.timer-wrap:before{
+ content:"";position:absolute;inset:6px;background:#152740;border-radius:50%
+}
+.timer-number{z-index:1;font-size:25px;font-weight:900;color:var(--cyan)}
+.timer-wrap.warning{background:conic-gradient(var(--red) 100%,#263c55 0)}
+.timer-wrap.warning .timer-number{color:var(--red)}
+.turn-label{color:var(--muted);font-size:13px}
+.answer-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:17px 0}
+.answer-chip{
+ background:#153f3b;border:1px solid #35c69c88;color:#a8ffe0;
+ border-radius:30px;padding:7px 12px;font-size:12px;
+ animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.count-label{font-size:12px;color:var(--muted)}
+.answer-area{display:flex;gap:9px;margin-top:15px}
+.answer-area input{flex:1;min-width:0}
+.answer-area button{white-space:nowrap;padding-inline:20px}
+.message{
+ text-align:center;min-height:31px;margin:12px 0;
+ font-weight:800;font-size:14px;
+}
+.good{color:var(--green)}.bad{color:var(--red)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.actions button{font-size:12px}
+.results-hero{
+ text-align:center;padding:28px 15px;border-radius:20px;
+ background:linear-gradient(130deg,#153e56,#252d55);
+ border:1px solid #4bc8ed55;
+}
+.trophy{font-size:56px;filter:drop-shadow(0 5px 15px #ffd16655)}
+.winner{font-size:24px;color:var(--gold);font-weight:900;margin:9px}
+.result-row{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:15px;margin:8px 0;background:#192b43;border-radius:13px;
+ border:1px solid var(--border)
+}
+.result-row strong{color:var(--cyan)}
+.result-rank{color:var(--gold);font-weight:900}
+.footer{text-align:center;color:#667d9b;font-size:12px;margin-top:25px}
+.toast{animation:pop .25s ease}
+@media(min-width:700px){
+ .modes{grid-template-columns:repeat(4,1fr)}
+ .extras{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:540px){
+ .container{width:93%;padding-top:17px}
+ .logo{font-size:36px}
+ .panel{padding:16px;border-radius:18px}
+ .scoreboard{grid-template-columns:repeat(2,1fr)}
+ .question-card h2{font-size:20px}
+ .actions{grid-template-columns:repeat(2,1fr)}
+ .answer-area{flex-direction:column}
+ .answer-area button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="container">
 
 <header>
- <div class="logo">📸 لقطة</div>
- <div class="sub">لعبة التحدي والمنافسة بين الأصدقاء</div>
+ <div class="brand">
+  <div class="logo-icon">📸</div>
+  <div class="logo">لُ<span>قطة</span></div>
+ </div>
+ <div class="subtitle">تحدّى أصدقاءك... وأثبت أنك الأسرع!</div>
 </header>
 
 <section id="setup">
+ <div class="panel hero">
+  <div class="hero-tag">✦ إصدار التحدي</div>
+  <h2>مستعد للتحدي؟</h2>
+  <p>اختر نمط اللعب، جهّز فريقك، وابدأ المنافسة!</p>
+ </div>
 
  <div class="panel">
-  <h2>🎮 نمط اللعب</h2>
-  <div class="grid" id="modes">
-   <button class="choice selected" data-value="classic">🏆 الكلاسيكي</button>
-   <button class="choice" data-value="speed">⚡ التحدي السريع</button>
-   <button class="choice" data-value="gold">💰 الصندوق الذهبي</button>
-   <button class="choice" data-value="duel">🥊 واحد ضد واحد</button>
+  <h2 class="section-title"><span class="symbol">🎮</span> اختر نمط اللعب</h2>
+  <div class="modes" id="modes">
+   <button class="choice selected" data-mode="classic">
+    <span class="choice-icon">🏆</span><strong>الكلاسيكي</strong><small>التحدي المعتاد</small>
+   </button>
+   <button class="choice" data-mode="speed">
+    <span class="choice-icon">⚡</span><strong>التحدي السريع</strong><small>وقت أقل وحماس أكثر</small>
+   </button>
+   <button class="choice" data-mode="gold">
+    <span class="choice-icon">💎</span><strong>الصندوق الذهبي</strong><small>نقاط إضافية</small>
+   </button>
+   <button class="choice" data-mode="duel">
+    <span class="choice-icon">🥊</span><strong>واحد ضد واحد</strong><small>مواجهة مباشرة</small>
+   </button>
   </div>
  </div>
 
  <div class="panel">
-  <h2>✨ الإضافات</h2>
-  <div class="grid" id="extras">
-   <button class="choice selected" data-value="steal">🕵️ سرقة النقاط</button>
-   <button class="choice selected" data-value="double">💎 مضاعفة النقاط</button>
-   <button class="choice selected" data-value="help">🛟 المساعدة</button>
-   <button class="choice selected" data-value="lightning">⚡ جولة البرق</button>
-   <button class="choice selected" data-value="final">👑 سؤال الحسم</button>
+  <h2 class="section-title"><span class="symbol">✨</span> الإضافات الخاصة</h2>
+  <div class="extras" id="extras">
+   <button class="extra" data-extra="steal"><span class="extra-icon">🕵️</span><span><strong>سرقة النقاط</strong><small>اسحب نقاطًا من منافسك</small></span></button>
+   <button class="extra" data-extra="double"><span class="extra-icon">💎</span><span><strong>مضاعفة</strong><small>ضاعف نقاط إجابتك</small></span></button>
+   <button class="extra" data-extra="help"><span class="extra-icon">🛟</span><span><strong>المساعدة</strong><small>احصل على تلميح</small></span></button>
+   <button class="extra" data-extra="lightning"><span class="extra-icon">⚡</span><span><strong>جولة البرق</strong><small>وقت قصير</small></span></button>
+   <button class="extra" data-extra="final"><span class="extra-icon">👑</span><span><strong>سؤال الحسم</strong><small>مضاعفة نقاط الجولة الأخيرة</small></span></button>
   </div>
  </div>
 
  <div class="panel">
-  <h2>⚙️ إعدادات المباراة</h2>
-
-  <label>عدد الفرق</label>
-  <select id="teamCount">
-   <option value="2">فريقان</option>
-   <option value="3">3 فرق</option>
-   <option value="4">4 فرق</option>
-  </select>
-
-  <label>أسماء الفرق، افصل بينها بفاصلة</label>
-  <input id="teamNames" value="الصقور، النمور">
-
-  <label>عدد الجولات</label>
-  <select id="rounds">
-   <option>5</option><option selected>10</option>
-   <option>15</option><option>20</option><option>30</option>
-  </select>
-
-  <label>وقت الإجابة</label>
-  <select id="seconds">
-   <option value="15">15 ثانية</option>
-   <option value="30" selected>30 ثانية</option>
-   <option value="45">45 ثانية</option>
-   <option value="60">60 ثانية</option>
-   <option value="90">90 ثانية</option>
-  </select>
-
-  <label>مستوى الأسئلة</label>
-  <select id="difficulty">
-   <option value="mixed">متنوع</option>
-   <option value="easy">سهل</option>
-   <option value="medium">متوسط</option>
-   <option value="hard">صعب</option>
-  </select>
-
-  <label>قسم الأسئلة</label>
-  <select id="category">
-   <option value="all">جميع الأقسام</option>
-   <option value="food">الأكل</option>
-   <option value="sports">الرياضة</option>
-   <option value="countries">الدول</option>
-   <option value="animals">الحيوانات</option>
-   <option value="tech">التقنية والذكاء الاصطناعي</option>
-   <option value="games">الألعاب</option>
-   <option value="general">المعلومات العامة</option>
-   <option value="fun">أسئلة متنوعة</option>
-   <option value="cars">السيارات</option>
-  </select>
-
-  <button class="primary" onclick="startGame()">🚀 ابدأ اللعبة</button>
+  <h2 class="section-title"><span class="symbol">⚙️</span> إعداد المباراة</h2>
+  <div class="row-fields">
+   <div class="field"><label>عدد الفرق</label><select id="teamCount"><option value="2">فريقان</option><option value="3">3 فرق</option><option value="4">4 فرق</option></select></div>
+   <div class="field"><label>عدد الجولات</label><select id="roundCount"><option value="5">5 جولات</option><option value="10" selected>10 جولات</option><option value="15">15 جولة</option><option value="20">20 جولة</option></select></div>
+   <div class="field"><label>وقت الإجابة</label><select id="timeLimit"><option value="15">15 ثانية</option><option value="30" selected>30 ثانية</option><option value="45">45 ثانية</option><option value="60">60 ثانية</option></select></div>
+   <div class="field"><label>مستوى الأسئلة</label><select id="difficulty"><option value="mixed">مختلط</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></div>
+  </div>
+  <div class="field"><label>أسماء الفرق</label><input id="teamNames" placeholder="الفريق الأول، الفريق الثاني"></div>
+  <div class="field"><label>قسم الأسئلة</label>
+   <select id="category">
+    <option value="all">جميع الأقسام</option>
+    <option value="general">معلومات عامة</option><option value="science">علوم</option>
+    <option value="geography">جغرافيا</option><option value="history">تاريخ</option>
+    <option value="sports">رياضة</option><option value="technology">تقنية</option>
+    <option value="animals">حيوانات</option><option value="food">طعام</option>
+   </select>
+  </div>
+  <button class="primary" id="startBtn">🚀 ابدأ المنافسة</button>
  </div>
 </section>
 
 <section id="game" class="hidden">
-
  <div class="panel">
-  <div class="row">
-   <b id="roundLabel">الجولة 1</b>
-   <button class="secondary" onclick="showScore()">📊 النتائج</button>
+  <div class="topbar">
+   <span class="pill" id="roundLabel">الجولة 1</span>
+   <span class="pill" id="modeLabel">الكلاسيكي</span>
+   <button class="btn" id="showResultsBtn">📊 النقاط</button>
   </div>
-  <div class="scoreboard-title">النقاط الحالية</div>
-  <div class="teamgrid" id="teams"></div>
-  <div class="turn-label" id="turnLabel"></div>
- </div>
+  <h2 class="section-title" style="margin-top:20px"><span class="symbol">🏅</span> لوحة الفرق</h2>
+  <div class="scoreboard" id="scoreboard"></div>
 
- <div class="panel">
-  <div class="muted" id="categoryLabel"></div>
-  <div class="timer" id="timer">5</div>
-  <div class="muted" id="timerText" style="text-align:center">وقت قراءة السؤال</div>
-
-  <div class="question" id="question"></div>
-
-  <div class="row">
-   <span class="muted" id="answerCount">الإجابات المكتشفة: 0</span>
-   <span class="muted" id="remainingCount"></span>
+  <div class="question-card">
+   <div class="question-label" id="categoryLabel">معلومات عامة</div>
+   <h2 id="questionText">السؤال هنا</h2>
+   <div class="timer-wrap" id="timerWrap"><span class="timer-number" id="timer">30</span></div>
+   <div class="turn-label" id="turnLabel"></div>
+   <div class="answer-chips" id="foundAnswers"></div>
+   <div class="count-label" id="foundCount"></div>
   </div>
 
-  <div class="progress"><span id="progressBar"></span></div>
-
-  <div class="found-list" id="foundList"></div>
-
-  <div class="answer-box" id="answerBox">
+  <div class="answer-area">
    <input id="answerInput" placeholder="اكتب إجابتك هنا..." autocomplete="off">
-   <button onclick="submitAnswer()">تأكيد</button>
+   <button class="primary" id="submitBtn" style="width:auto">إرسال الإجابة</button>
   </div>
-
-  <div class="feedback" id="feedback">اكتب إجابتك ثم اضغط تأكيد</div>
-  <div class="notice" id="notice"></div>
+  <div class="message" id="message" aria-live="polite"></div>
 
   <div class="actions">
-   <button id="helpBtn" onclick="help()">🛟 مساعدة</button>
-   <button id="doubleBtn" onclick="doublePoints()">💎 مضاعفة النقاط</button>
-   <button id="stealBtn" onclick="steal()">🕵️ سرقة النقاط</button>
-   <button onclick="skip()">⏭️ تخطي السؤال</button>
+   <button class="btn" id="helpBtn">🛟 مساعدة</button>
+   <button class="btn" id="doubleBtn">💎 مضاعفة</button>
+   <button class="btn" id="stealBtn">🕵️ سرقة</button>
+   <button class="btn" id="skipBtn">⏭️ تخطي</button>
   </div>
+  <button class="btn" id="endBtn" style="width:100%;margin-top:8px">إنهاء المباراة</button>
  </div>
-
- <button class="secondary" style="width:100%" onclick="endGame()">إنهاء المباراة</button>
 </section>
 
-<section id="results" class="panel hidden">
- <h2>🏆 النتائج النهائية</h2>
- <div id="finalScores"></div>
- <h2 id="winner"></h2>
- <button class="primary" onclick="location.reload()">🔄 مباراة جديدة</button>
+<section id="results" class="hidden">
+ <div class="panel">
+  <div class="results-hero">
+   <div class="trophy">🏆</div>
+   <h2 style="margin:5px">انتهت المنافسة!</h2>
+   <div class="winner" id="winnerText"></div>
+   <p style="color:var(--muted);font-size:13px">إليك ترتيب الفرق النهائي</p>
+  </div>
+  <h2 class="section-title" style="margin-top:22px"><span class="symbol">📊</span> النتائج</h2>
+  <div id="finalScores"></div>
+  <button class="primary" id="againBtn" style="margin-top:18px">🔄 مباراة جديدة</button>
+  <button class="btn" id="backBtn" style="width:100%;margin-top:10px">العودة للإعدادات</button>
+ </div>
 </section>
 
+<div class="footer">لُقطة © • تحدّى، اجمع النقاط، وكن البطل</div>
 </div>
 
 <script>
-/* قاعدة أسئلة فعلية بإجابات محددة ومرادفات مقبولة.
-   يمكن إضافة أسئلة جديدة بنفس التنسيق لاحقًا. */
+"use strict";
 
-const categories={
- food:{name:"الأكل",questions:[
-  {q:"اذكر أكلة مشهورة في اليمن",d:"easy",a:[
-   ["المندي",["مندي"],10],
-   ["السلتة",["سلتة"],30],
-   ["الفحسة",["فحسة"],40],
-   ["بنت الصحن",["بنت الصحن"],50],
-   ["العصيد",["عصيد"],60],
-   ["الشفوت",["شفوت"],70]
-  ]},
-  {q:"اذكر نوعًا من الفاكهة",d:"easy",a:[
-   ["التفاح",["تفاح"],10],["الموز",["موز"],15],
-   ["البرتقال",["برتقال"],20],["المانجو",["مانجو"],30],
-   ["الرمان",["رمان"],40],["الكيوي",["كيوي"],50]
-  ]},
-  {q:"اذكر أكلة تُصنع من العجين",d:"medium",a:[
-   ["البيتزا",["بيتزا"],10],["الفطائر",["فطائر"],20],
-   ["الخبز",["خبز"],15],["السمبوسة",["سمبوسه","سمبوسة"],30],
-   ["المعجنات",["معجنات"],40]
-  ]}
- ]},
-
- sports:{name:"الرياضة",questions:[
-  {q:"اذكر رياضة تُلعب بالكرة",d:"easy",a:[
-   ["كرة القدم",["قدم","كوره القدم"],10],
-   ["كرة السلة",["سلة"],20],
-   ["كرة الطائرة",["طائرة"],30],
-   ["كرة اليد",["يد"],40],
-   ["التنس",["تنس"],50]
-  ]},
-  {q:"اذكر رياضة أولمبية",d:"medium",a:[
-   ["السباحة",["سباحه"],10],["ألعاب القوى",["العاب القوى"],20],
-   ["رفع الأثقال",["رفع الاثقال"],30],
-   ["الجودو",["جودو"],40],["المبارزة",["مبارزه"],50]
-  ]},
-  {q:"اذكر مركزًا في كرة القدم",d:"easy",a:[
-   ["حارس المرمى",["الحارس","حارس"],10],
-   ["الدفاع",["مدافع"],20],
-   ["الوسط",["وسط"],30],
-   ["الهجوم",["مهاجم"],40],
-   ["الجناح",["جناح"],50]
-  ]}
- ]},
-
- countries:{name:"الدول",questions:[
-  {q:"اذكر دولة عربية",d:"easy",a:[
-   ["السعودية",["السعوديه"],10],["اليمن",[],15],
-   ["مصر",["جمهورية مصر"],20],["العراق",[],25],
-   ["المغرب",[],30],["الأردن",["الاردن"],35],
-   ["عُمان",["عمان"],40]
-  ]},
-  {q:"اذكر دولة في قارة آسيا",d:"easy",a:[
-   ["اليابان",[],10],["الصين",[],15],
-   ["الهند",[],20],["كوريا الجنوبية",["كوريا"],30],
-   ["تايلاند",["تايلند"],40],["نيبال",[],50]
-  ]},
-  {q:"اذكر دولة عاصمتها باريس",d:"easy",a:[
-   ["فرنسا",[],10]
-  ]}
- ]},
-
- animals:{name:"الحيوانات",questions:[
-  {q:"اذكر حيوانًا يعيش في الصحراء",d:"easy",a:[
-   ["الجمل",["ناقة","بعير"],10],
-   ["الثعلب الصحراوي",["الفنك","ثعلب الصحراء"],30],
-   ["العقرب",[],40],["السحلية",["الضب"],50],
-   ["الأفعى",["ثعبان","حية"],60],
-   ["اليربوع",["جربوع"],70]
-  ]},
-  {q:"اذكر حيوانًا يعيش في الماء",d:"easy",a:[
-   ["الحوت",[],10],["الدلفين",[],20],
-   ["القرش",["سمك القرش"],30],
-   ["الأخطبوط",[],40],["قنديل البحر",["قنديل"],50],
-   ["فرس البحر",[],60]
-  ]},
-  {q:"اذكر حيوانًا من الثدييات",d:"medium",a:[
-   ["الأسد",[],10],["الفيل",[],20],
-   ["الحصان",[],30],["الدب",[],40],
-   ["الخفاش",[],50],["الحوت",[],60]
-  ]}
- ]},
-
- tech:{name:"التقنية والذكاء الاصطناعي",questions:[
-  {q:"اذكر لغة برمجة",d:"easy",a:[
-   ["بايثون",["python"],10],["جافا",["java"],20],
-   ["جافاسكربت",["javascript"],30],
-   ["سي بلس بلس",["c++","سي++"],40],
-   ["دارت",["dart"],50],["سي شارب",["c#"],60]
-  ]},
-  {q:"اذكر جهازًا إلكترونيًا",d:"easy",a:[
-   ["الهاتف",["الجوال","الموبايل"],10],
-   ["الحاسوب",["الكمبيوتر"],20],
-   ["التلفاز",["التلفزيون"],30],
-   ["الكاميرا",[],40],["الطابعة",[],50]
-  ]},
-  {q:"اذكر مكوّنًا داخل الحاسوب",d:"medium",a:[
-   ["المعالج",["cpu"],10],["الذاكرة العشوائية",["رام","ram"],20],
-   ["القرص الصلب",["هارد"],30],
-   ["اللوحة الأم",["مذربورد"],40],
-   ["بطاقة الرسوميات",["كرت الشاشة","gpu"],50]
-  ]}
- ]},
-
- games:{name:"الألعاب",questions:[
-  {q:"اذكر لعبة فيديو مشهورة",d:"easy",a:[
-   ["ماينكرافت",["minecraft"],10],["روبلوكس",["roblox"],20],
-   ["فورتنايت",["fortnite"],30],["ببجي",["pubg"],40],
-   ["جراند ثفت أوتو",["gta","قراند"],50],
-   ["ريد ديد ريدمبشن",["ريد ديد"],60]
-  ]},
-  {q:"اذكر شخصية من ألعاب الفيديو",d:"medium",a:[
-   ["ماريو",[],10],["سونيك",[],20],
-   ["كريتوس",[],30],["لارا كروفت",["لارا"],40],
-   ["ماستر شيف",["ماستر chief"],50]
-  ]},
-  {q:"اذكر جهاز ألعاب",d:"easy",a:[
-   ["بلايستيشن",["ps","سوني"],10],
-   ["إكس بوكس",["xbox"],20],
-   ["نينتندو سويتش",["نينتندو"],30],
-   ["الحاسوب",["pc"],40]
-  ]}
- ]},
-
- general:{name:"المعلومات العامة",questions:[
-  {q:"اذكر كوكبًا في المجموعة الشمسية",d:"easy",a:[
-   ["الأرض",["كوكب الارض"],10],["المريخ",[],20],
-   ["المشتري",[],30],["زحل",[],40],
-   ["الزهرة",[],50],["نبتون",[],60],
-   ["عطارد",[],70],["أورانوس",[],80]
-  ]},
-  {q:"اذكر محيطًا من محيطات العالم",d:"medium",a:[
-   ["المحيط الهادئ",["الهادئ"],10],
-   ["المحيط الأطلسي",["الاطلسي"],20],
-   ["المحيط الهندي",["الهندي"],30],
-   ["المحيط المتجمد الشمالي",["المتجمد الشمالي"],40],
-   ["المحيط الجنوبي",["الجنوبي"],50]
-  ]},
-  {q:"اذكر غازًا موجودًا في الهواء",d:"medium",a:[
-   ["النيتروجين",["نتروجين"],10],
-   ["الأكسجين",["اكسجين"],20],
-   ["الأرجون",["ارغون"],30],
-   ["ثاني أكسيد الكربون",["co2"],40],
-   ["بخار الماء",[],50]
-  ]}
- ]},
-
- fun:{name:"أسئلة متنوعة",questions:[
-  {q:"اذكر شيئًا تجده في المطبخ",d:"easy",a:[
-   ["الثلاجة",[],10],["الفرن",[],20],
-   ["الملعقة",[],30],["السكين",[],40],
-   ["الخلاط",[],50],["الغلاية",[],60]
-  ]},
-  {q:"اذكر شيئًا تأخذه معك في السفر",d:"easy",a:[
-   ["الحقيبة",[],10],["جواز السفر",["الجواز"],20],
-   ["الهاتف",["الجوال"],30],["الملابس",[],40],
-   ["الشاحن",[],50],["الكاميرا",[],60]
-  ]},
-  {q:"اذكر شيئًا قد تجده في المدرسة",d:"easy",a:[
-   ["السبورة",[],10],["الكتاب",[],20],
-   ["القلم",[],30],["المسطرة",[],40],
-   ["الحقيبة",[],50],["الطبشور",["الطباشير"],60]
-  ]}
- ]},
-
- cars:{name:"السيارات",questions:[
-  {q:"اذكر شركة سيارات يابانية",d:"easy",a:[
-   ["تويوتا",[],10],["نيسان",[],20],
-   ["هوندا",[],30],["مازدا",[],40],
-   ["سوبارو",[],50],["ميتسوبيشي",[],60],
-   ["سوزوكي",[],70]
-  ]},
-  {q:"اذكر شركة سيارات ألمانية",d:"medium",a:[
-   ["مرسيدس",["مرسيدس بنز"],10],
-   ["بي إم دبليو",["bmw"],20],
-   ["أودي",["audi"],30],
-   ["فولكس فاجن",["فولكس"],40],
-   ["بورش",["porsche"],50]
-  ]},
-  {q:"اذكر شركة سيارات رياضية",d:"medium",a:[
-   ["فيراري",["ferrari"],10],
-   ["لامبورغيني",["lamborghini"],20],
-   ["ماكلارين",["mclaren"],30],
-   ["بوغاتي",["bugatti"],40],
-   ["بورش",["porsche"],50]
-  ]}
- ]}
+const BANK={
+general:[
+{q:"اذكر قارات العالم",d:"easy",a:[["آسيا",10,["قارة آسيا"]],["أفريقيا",10,["افريقيا"]],["أوروبا",10,["اوروبا"]],["أمريكا الشمالية",20,[]],["أمريكا الجنوبية",20,[]],["أستراليا",30,["استراليا","أوقيانوسيا"]],["القارة القطبية الجنوبية",40,["انتاركتيكا"]]]},
+{q:"اذكر لونًا من ألوان قوس قزح",d:"easy",a:[["أحمر",10,[]],["برتقالي",15,[]],["أصفر",10,[]],["أخضر",10,[]],["أزرق",10,[]],["نيلي",30,[]],["بنفسجي",15,[]]]},
+{q:"اذكر شهرًا من أشهر السنة الميلادية",d:"easy",a:[["يناير",10,["كانون الثاني"]],["فبراير",10,["شباط"]],["مارس",10,["آذار"]],["أبريل",10,["نيسان"]],["مايو",10,["أيار"]],["يونيو",10,["حزيران"]],["يوليو",10,["تموز"]],["أغسطس",10,["آب"]],["سبتمبر",10,["أيلول"]],["أكتوبر",10,["تشرين الأول"]],["نوفمبر",10,["تشرين الثاني"]],["ديسمبر",10,["كانون الأول"]]]},
+{q:"اذكر لغة يتحدث بها الناس",d:"medium",a:[["العربية",10,["عربي"]],["الإنجليزية",10,["انجليزيه"]],["الفرنسية",20,[]],["الإسبانية",20,[]],["الصينية",30,[]],["الروسية",30,[]],["الألمانية",30,[]]]}
+],
+science:[
+{q:"اذكر كوكبًا من كواكب المجموعة الشمسية",d:"easy",a:[["عطارد",20,[]],["الزهرة",20,[]],["الأرض",5,["ارض"]],["المريخ",10,[]],["المشتري",20,[]],["زحل",20,[]],["أورانوس",30,[]],["نبتون",30,[]]]},
+{q:"اذكر حالة من حالات المادة",d:"easy",a:[["صلبة",10,["الصلبة"]],["سائلة",10,["السائلة"]],["غازية",10,["الغازية"]],["بلازما",30,["البلازما"]]]},
+{q:"اذكر عضوًا من أعضاء جسم الإنسان",d:"easy",a:[["القلب",10,[]],["الرئة",10,[]],["الكبد",10,[]],["الدماغ",10,["المخ"]],["المعدة",10,[]],["الكلى",20,[]],["البنكرياس",30,[]]]},
+{q:"اذكر مصدرًا من مصادر الطاقة",d:"medium",a:[["الشمس",10,["الطاقة الشمسية"]],["الرياح",10,["طاقة الرياح"]],["الماء",10,["الطاقة المائية"]],["النفط",10,[]],["الغاز الطبيعي",20,["الغاز"]],["الفحم",20,[]],["الطاقة النووية",30,["نووية"]]]}
+],
+geography:[
+{q:"اذكر محيطًا من محيطات العالم",d:"medium",a:[["الهادئ",10,["المحيط الهادئ"]],["الأطلسي",15,[]],["الهندي",15,["المحيط الهندي"]],["المتجمد الشمالي",25,[]],["المتجمد الجنوبي",30,[]]]},
+{q:"اذكر دولة عربية",d:"easy",a:[["اليمن",10,[]],["السعودية",10,["المملكة العربية السعودية"]],["مصر",10,[]],["العراق",10,[]],["الأردن",15,[]],["عمان",15,["سلطنة عمان"]],["المغرب",15,[]],["الجزائر",15,[]],["تونس",15,[]],["ليبيا",15,[]],["السودان",15,[]],["لبنان",15,[]],["سوريا",15,[]],["فلسطين",15,[]],["قطر",15,[]],["الكويت",15,[]],["البحرين",15,[]],["الإمارات",15,[]],["موريتانيا",25,[]],["الصومال",20,[]],["جيبوتي",25,[]],["جزر القمر",30,[]]]},
+{q:"اذكر عاصمة دولة",d:"easy",a:[["صنعاء",10,[]],["الرياض",10,[]],["القاهرة",10,[]],["لندن",15,[]],["باريس",15,[]],["طوكيو",20,[]],["أنقرة",20,[]],["مدريد",20,[]]]},
+{q:"اذكر جبلًا مشهورًا",d:"hard",a:[["إيفرست",20,["افرست"]],["كليمنجارو",30,[]],["أطلس",20,["جبال الاطلس"]],["فوجي",25,[]],["ألب",30,["جبال الالب"]]]}
+],
+history:[
+{q:"اذكر حضارة قديمة",d:"medium",a:[["المصرية القديمة",10,["الفرعونية"]],["البابلية",20,["بابل"]],["السومرية",25,["سومر"]],["الإغريقية",20,["اليونانية"]],["الرومانية",15,["روما"]],["الفارسية",20,["فارس"]],["حضارة المايا",30,["المايا"]]]},
+{q:"اذكر معلمًا تاريخيًا مشهورًا",d:"easy",a:[["الأهرامات",10,[]],["سور الصين العظيم",15,["سور الصين"]],["الكولوسيوم",25,[]],["تاج محل",20,[]],["البتراء",20,[]]]},
+{q:"اذكر شخصية تاريخية مشهورة",d:"medium",a:[["صلاح الدين الأيوبي",15,["صلاح الدين"]],["ابن سينا",20,[]],["ابن بطوطة",20,[]],["كليوباترا",20,[]],["الإسكندر الأكبر",20,["الاسكندر"]],["نابليون",15,[]]]}
+],
+sports:[
+{q:"اذكر رياضة تُلعب بالكرة",d:"easy",a:[["كرة القدم",10,["قدم"]],["كرة السلة",10,["سلة"]],["كرة الطائرة",15,["طائرة"]],["كرة اليد",15,["يد"]],["التنس",15,[]],["الرجبي",25,[]],["البيسبول",25,[]]]},
+{q:"اذكر رياضة فردية",d:"easy",a:[["السباحة",10,[]],["الملاكمة",15,[]],["التنس",10,[]],["الجري",10,[]],["رفع الأثقال",20,[]],["المبارزة",25,[]],["الرماية",20,[]]]},
+{q:"اذكر بطولة رياضية مشهورة",d:"medium",a:[["كأس العالم",10,["مونديال"]],["دوري أبطال أوروبا",20,[]],["الألعاب الأولمبية",15,["الاولمبياد"]],["كأس آسيا",20,[]],["كوبا أمريكا",25,[]]]}
+],
+technology:[
+{q:"اذكر جهازًا إلكترونيًا",d:"easy",a:[["هاتف",10,["جوال"]],["حاسوب",10,["كمبيوتر"]],["لوحي",15,["تابلت"]],["كاميرا",10,[]],["طابعة",15,[]],["ساعة ذكية",20,[]],["جهاز ألعاب",20,["بلايستيشن"]]]},
+{q:"اذكر لغة برمجة",d:"medium",a:[["بايثون",10,["python"]],["جافا",15,["java"]],["جافاسكريبت",15,["javascript"]],["سي بلس بلس",20,["c++","cpp"]],["سي",20,["c language"]],["دارت",25,["dart"]],["كوتلن",25,["kotlin"]]]},
+{q:"اذكر متصفح إنترنت",d:"easy",a:[["كروم",10,["chrome"]],["فايرفوكس",15,["firefox"]],["سفاري",15,["safari"]],["إيدج",15,["edge"]],["أوبرا",20,["opera"]],["براف",25,["brave"]]]}
+],
+animals:[
+{q:"اذكر حيوانًا يعيش في الصحراء",d:"easy",a:[["الجمل",10,["ناقة"]],["الثعلب",15,["ثعلب الصحراء"]],["العقرب",15,[]],["الأفعى",15,["ثعبان"]],["السحلية",20,[]],["اليربوع",30,[]],["الغزال",15,[]]]},
+{q:"اذكر حيوانًا يعيش في الماء",d:"easy",a:[["الحوت",10,[]],["الدلفين",10,[]],["القرش",10,["سمك القرش"]],["الأخطبوط",15,[]],["قنديل البحر",20,[]],["فرس البحر",20,[]],["السلحفاة البحرية",20,[]]]},
+{q:"اذكر طائرًا",d:"easy",a:[["الصقر",10,[]],["النسر",10,[]],["الحمامة",10,[]],["البومة",15,[]],["النعامة",15,[]],["الطاووس",15,[]],["الفلامنغو",25,["النحام"]]]}
+],
+food:[
+{q:"اذكر فاكهة",d:"easy",a:[["تفاح",10,["التفاح"]],["موز",10,["الموز"]],["برتقال",10,["البرتقال"]],["عنب",10,["العنب"]],["مانجو",15,["المانجو"]],["أناناس",20,[]],["كيوي",20,[]],["رمان",15,[]],["جوافة",20,[]]]},
+{q:"اذكر نوعًا من الخضروات",d:"easy",a:[["بطاطس",10,["بطاطا"]],["طماطم",10,["بندورة"]],["خيار",10,[]],["جزر",10,[]],["بصل",10,[]],["خس",15,[]],["باذنجان",15,[]],["كوسا",15,[]],["قرنبيط",20,["زهرة"]]]},
+{q:"اذكر مشروبًا",d:"easy",a:[["ماء",10,["الماء"]],["حليب",10,["لبن"]],["شاي",10,[]],["قهوة",10,[]],["عصير برتقال",15,[]],["ليمون",15,["ليمونادة"]],["كاكاو",20,[]]]}
+]
 };
 
-let settings={},teams=[],round=0,turn=0,current=null;
-let used=[],found=[],timer=null,reading=null,autoAdvance=null;
-let left=0,finished=false,roundFinished=false;
-let doubleOn=false,helpUsed=false,stealUsed=false;
-let attempts=0;
-
+const CATS={
+general:"معلومات عامة",science:"علوم",geography:"جغرافيا",
+history:"تاريخ",sports:"رياضة",technology:"تقنية",
+animals:"حيوانات",food:"طعام"
+};
+const MODES={
+classic:"الكلاسيكي",speed:"التحدي السريع",
+gold:"الصندوق الذهبي",duel:"واحد ضد واحد"
+};
 const $=id=>document.getElementById(id);
-const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const S={
+mode:"classic",extras:[],teams:[],round:0,maxRounds:10,
+seconds:30,left:30,timer:null,question:null,found:[],
+turn:0,used:[],double:false,over:false,
+category:"all",difficulty:"mixed",helpUsed:false,
+stealUsed:false
+};
 
-document.querySelectorAll("#modes .choice").forEach(b=>{
- b.onclick=()=>{
-  document.querySelectorAll("#modes .choice").forEach(x=>x.classList.remove("selected"));
-  b.classList.add("selected");
- };
-});
-
-document.querySelectorAll("#extras .choice").forEach(b=>{
- b.onclick=()=>b.classList.toggle("selected");
-});
-
-function selectedMode(){
- return document.querySelector("#modes .selected").dataset.value;
+function norm(s){
+ return String(s||"").toLowerCase().trim()
+ .replace(/[ًٌٍَُِّْـ]/g,"")
+ .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي")
+ .replace(/ة/g,"ه").replace(/[ؤئ]/g,"ء")
+ .replace(/[^\u0600-\u06FFa-z0-9+#]/g,"");
 }
-
-function selectedExtras(){
- return [...document.querySelectorAll("#extras .selected")].map(x=>x.dataset.value);
-}
-
-function has(x){
- return settings.extras.includes(x);
-}
-
-function normalize(value){
- return String(value||"")
-  .toLowerCase()
-  .trim()
-  .replace(/[ًٌٍَُِّْـ]/g,"")
-  .replace(/[أإآ]/g,"ا")
-  .replace(/ى/g,"ي")
-  .replace(/ة/g,"ه")
-  .replace(/[ؤئ]/g,"ء")
-  .replace(/[^\u0600-\u06FFa-z0-9]/g,"");
-}
-
-function distance(a,b){
- const dp=Array.from({length:a.length+1},()=>[]);
- for(let i=0;i<=a.length;i++)dp[i][0]=i;
- for(let j=0;j<=b.length;j++)dp[0][j]=j;
-
- for(let i=1;i<=a.length;i++){
-  for(let j=1;j<=b.length;j++){
-   dp[i][j]=Math.min(
-    dp[i-1][j]+1,
-    dp[i][j-1]+1,
-    dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1)
-   );
-  }
+function editDistance(a,b){
+ const d=Array.from({length:a.length+1},()=>[]);
+ for(let i=0;i<=a.length;i++)d[i][0]=i;
+ for(let j=0;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
  }
- return dp[a.length][b.length];
+ return d[a.length][b.length];
 }
-
-function isClose(input,target){
- const a=normalize(input);
- const b=normalize(target);
-
+function matches(input,answer){
+ const a=norm(input),b=norm(answer);
  if(!a||!b)return false;
  if(a===b)return true;
-
- // السماح بفروق إملائية بسيطة فقط
+ if(a.length>=4&&b.includes(a))return true;
+ if(b.length>=4&&a.includes(b))return true;
  const max=Math.max(a.length,b.length);
- const allowed=max>=10?2:max>=5?1:0;
-
- return allowed>0&&distance(a,b)<=allowed;
+ return editDistance(a,b)<=(max<=5?1:max<=10?2:3);
 }
-
+function pool(){
+ const keys=S.category==="all"?Object.keys(BANK):[S.category];
+ return keys.flatMap(k=>(BANK[k]||[])
+ .filter(q=>S.difficulty==="mixed"||q.d===S.difficulty)
+ .map(q=>({...q,category:k})));
+}
+function chooseQuestion(){
+ let p=pool().filter(q=>!S.used.includes(q.q));
+ if(!p.length){S.used=[];p=pool();}
+ if(!p.length)return null;
+ const q=p[Math.floor(Math.random()*p.length)];
+ S.used.push(q.q);return q;
+}
+function msg(text,type=""){
+ $("message").textContent=text;
+ $("message").className="message "+type+" toast";
+}
+function stopTimer(){
+ if(S.timer){clearInterval(S.timer);S.timer=null;}
+}
+function scores(){
+ $("scoreboard").innerHTML="";
+ S.teams.forEach((t,i)=>{
+  const card=document.createElement("div");
+  card.className="team"+(i===S.turn?" active":"");
+  const n=document.createElement("div");n.className="team-name";n.textContent=t.name;
+  const v=document.createElement("div");v.className="team-score";v.textContent=t.score;
+  const u=document.createElement("div");u.className="team-unit";u.textContent="نقطة";
+  card.append(n,v,u);$("scoreboard").appendChild(card);
+ });
+ $("turnLabel").textContent="🎯 الدور الآن: "+S.teams[S.turn].name;
+}
+function renderFound(){
+ $("foundAnswers").innerHTML="";
+ S.found.forEach(i=>{
+  const el=document.createElement("span");
+  el.className="answer-chip";
+  el.textContent=S.question.a[i][0]+"  +"+S.question.a[i][1];
+  $("foundAnswers").appendChild(el);
+ });
+ $("foundCount").textContent="تم اكتشاف "+S.found.length+" من "+S.question.a.length+" إجابات";
+}
+function timerDisplay(){
+ $("timer").textContent=S.left;
+ $("timerWrap").style.background=`conic-gradient(${S.left<=5?"var(--red)":"var(--cyan)"} ${S.left/S.seconds*100}%,#263c55 0)`;
+ $("timerWrap").classList.toggle("warning",S.left<=5);
+}
+function startTimer(){
+ stopTimer();S.left=S.seconds;timerDisplay();
+ S.timer=setInterval(()=>{
+  S.left--;timerDisplay();
+  if(S.left<=0){
+   stopTimer();msg("⏰ انتهى الوقت! السؤال التالي.","bad");
+   setTimeout(nextRound,1100);
+  }
+ },1000);
+}
 function startGame(){
- const mode=selectedMode();
-
- settings={
-  mode,
-  extras:selectedExtras(),
-  rounds:Number($("rounds").value),
-  seconds:mode==="speed"?Math.min(15,Number($("seconds").value)):Number($("seconds").value),
-  difficulty:$("difficulty").value,
-  category:$("category").value
- };
-
- let names=$("teamNames").value.split(/[،,]/).map(x=>x.trim()).filter(Boolean);
- const count=mode==="duel"?2:Number($("teamCount").value);
-
- while(names.length<count)names.push("الفريق "+(names.length+1));
-
- teams=names.slice(0,count).map(name=>({name,score:0}));
- round=0;turn=0;used=[];finished=false;
-
+ S.mode=document.querySelector("#modes .selected").dataset.mode;
+ S.extras=[...document.querySelectorAll("#extras .selected")].map(x=>x.dataset.extra);
+ const count=S.mode==="duel"?2:Number($("teamCount").value);
+ const names=$("teamNames").value.split(",").map(x=>x.trim()).filter(Boolean);
+ S.teams=Array.from({length:count},(_,i)=>({name:names[i]||"الفريق "+(i+1),score:0}));
+ S.maxRounds=Number($("roundCount").value);
+ S.seconds=Number($("timeLimit").value);
+ if(S.mode==="speed")S.seconds=Math.min(15,S.seconds);
+ if(S.extras.includes("lightning"))S.seconds=15;
+ S.category=$("category").value;
+ S.difficulty=$("difficulty").value;
+ S.round=0;S.turn=0;S.used=[];S.double=false;S.over=false;
  $("setup").classList.add("hidden");
  $("results").classList.add("hidden");
  $("game").classList.remove("hidden");
-
+ $("modeLabel").textContent=MODES[S.mode];
  nextRound();
 }
-
-function getQuestion(){
- let keys=settings.category==="all"?Object.keys(categories):[settings.category];
-
- let pool=keys.flatMap(k=>
-  categories[k].questions
-   .filter(q=>!used.includes(k+"-"+categories[k].questions.indexOf(q)))
-   .filter(q=>settings.difficulty==="mixed"||q.d===settings.difficulty)
-   .map(q=>({...q,category:k,id:k+"-"+categories[k].questions.indexOf(q)}))
- );
-
- if(!pool.length){
-  used=[];
-  pool=keys.flatMap(k=>categories[k].questions.map((q,i)=>({...q,category:k,id:k+"-"+i})));
- }
-
- const q=pool[Math.floor(Math.random()*pool.length)];
- used.push(q.id);
- return q;
-}
-
-function renderTeams(){
- $("teams").innerHTML=teams.map((t,i)=>`
-  <div class="team ${i===turn?"active":""}">
-   <b>${safe(t.name)}</b>
-   <div class="score">${t.score}</div>
-   <small>نقطة</small>
-  </div>
- `).join("");
-
- $("turnLabel").textContent="🎯 دور: "+teams[turn].name;
-}
-
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
 function nextRound(){
- clearInterval(timer);
- clearInterval(reading);
- clearTimeout(autoAdvance);
-
- if(round>=settings.rounds){
-  endGame();
-  return;
+ if(S.over)return;
+ stopTimer();S.round++;
+ if(S.round>S.maxRounds){finishGame();return;}
+ S.question=chooseQuestion();
+ if(!S.question){msg("لا توجد أسئلة لهذا الاختيار.","bad");finishGame();return;}
+ S.found=[];S.helpUsed=false;S.stealUsed=false;S.double=false;
+ $("roundLabel").textContent="الجولة "+S.round+" / "+S.maxRounds;
+ $("categoryLabel").textContent="✦ "+CATS[S.question.category];
+ $("questionText").textContent=S.question.q;
+ $("answerInput").value="";$("answerInput").disabled=false;
+ $("submitBtn").disabled=false;
+ $("doubleBtn").textContent="💎 مضاعفة";
+ renderFound();scores();msg("اكتب إجابتك واكتشف أكبر عدد من الإجابات.");
+ if(S.extras.includes("final")&&S.round===S.maxRounds){
+  $("questionText").textContent="👑 سؤال الحسم: "+S.question.q;
  }
-
- current=getQuestion();
- found=[];
- attempts=0;
- roundFinished=false;
- doubleOn=settings.mode==="gold";
- helpUsed=false;
- stealUsed=false;
-
- const lightning=has("lightning")&&Math.random()<.25;
- const final=has("final")&&round===settings.rounds-1;
-
- left=lightning?10:settings.seconds;
-
- $("roundLabel").textContent=`الجولة ${round+1} من ${settings.rounds}`;
- $("categoryLabel").textContent="القسم: "+categories[current.category].name;
- $("question").textContent=current.q;
- $("timer").textContent="5";
- $("timerText").textContent="وقت قراءة السؤال";
- $("feedback").textContent="استعد للإجابة";
- $("feedback").className="feedback";
- $("notice").textContent=final?"👑 سؤال الحسم!":lightning?"⚡ جولة البرق!":doubleOn?"💎 الجولة مضاعفة!":"";
- $("answerInput").value="";
- $("answerInput").disabled=true;
- $("answerBox").classList.remove("hidden");
-
- renderFound();
- renderTeams();
- updateButtons();
-
- let n=5;
- reading=setInterval(()=>{
-  n--;
-  $("timer").textContent=n;
-
-  if(n<=0){
-   clearInterval(reading);
-   $("timerText").textContent="الوقت المتبقي";
-   $("answerInput").disabled=false;
-   $("answerInput").focus();
-   startTimer();
-  }
- },1000);
+ startTimer();
 }
-
-function renderFound(){
- const total=current.a.length;
- $("answerCount").textContent=`الإجابات المكتشفة: ${found.length} من ${total}`;
- $("remainingCount").textContent=`المتبقي: ${total-found.length}`;
- $("progressBar").style.width=(found.length/total*100)+"%";
-
- $("foundList").innerHTML=found.map(index=>`
-  <span class="found-item">✓ ${safe(current.a[index][0])}</span>
- `).join("");
+function changeTurn(){
+ S.turn=(S.turn+1)%S.teams.length;scores();
 }
-
-function startTimer(){
- timer=setInterval(()=>{
-  if(roundFinished)return;
-
-  left--;
-  $("timer").textContent=left;
-
-  if(left<=0)finishRound("⏰ انتهى الوقت!");
- },1000);
-}
-
 function submitAnswer(){
- if(finished||roundFinished||$("answerInput").disabled)return;
-
- const input=$("answerInput").value.trim();
-
- if(!input){
-  showFeedback("اكتب إجابة أولًا","bad");
-  return;
+ if(S.over||!S.question)return;
+ const value=$("answerInput").value.trim();
+ if(!value){msg("اكتب إجابة أولًا.","bad");return;}
+ let index=-1;
+ S.question.a.forEach((item,i)=>{
+  if(S.found.includes(i))return;
+  if([item[0],...(item[2]||[])].some(a=>matches(value,a)))index=i;
+ });
+ if(index<0){
+  const duplicate=S.question.a.some((item,i)=>
+   S.found.includes(i)&&[item[0],...(item[2]||[])].some(a=>matches(value,a))
+  );
+  msg(duplicate?"هذه الإجابة مكتشفة سابقًا!":"إجابة غير صحيحة، حاول مرة أخرى.","bad");
+  $("answerInput").value="";changeTurn();return;
  }
-
- attempts++;
-
- let match=-1;
-
- for(let i=0;i<current.a.length;i++){
-  if(found.includes(i))continue;
-
-  const item=current.a[i];
-  const aliases=[item[0],...(item[1]||[])];
-
-  if(aliases.some(alias=>isClose(input,alias))){
-   match=i;
-   break;
-  }
- }
-
- if(match===-1){
-  showFeedback("❌ إجابة غير صحيحة، حاول مرة أخرى","bad");
-  $("answerInput").value="";
-  nextTurn();
-  return;
- }
-
- const answer=current.a[match];
- found.push(match);
-
- let points=answer[2];
-
- if(doubleOn)points*=2;
- if(settings.mode==="gold")points*=2;
- if(has("final")&&round===settings.rounds-1)points*=2;
-
- teams[turn].score+=points;
-
- showFeedback("✅ إجابة صحيحة! +"+points+" نقطة","good");
- $("notice").textContent=teams[turn].name+" حصل على "+points+" نقطة!";
-
+ const item=S.question.a[index];
+ let points=item[1];
+ if(S.double){points*=2;S.double=false;$("doubleBtn").textContent="💎 مضاعفة";}
+ if(S.mode==="gold")points+=5;
+ if(S.extras.includes("final")&&S.round===S.maxRounds)points*=2;
+ S.teams[S.turn].score+=points;
+ S.found.push(index);
+ msg("🎉 إجابة صحيحة! +"+points+" نقطة","good");
  $("answerInput").value="";
- renderFound();
- renderTeams();
+ renderFound();scores();
+ if(S.found.length===S.question.a.length){
+  stopTimer();msg("🏆 اكتُشفت جميع الإجابات!","good");
+  setTimeout(nextRound,1400);
+ }else changeTurn();
+}
+function help(){
+ if(!S.extras.includes("help"))return msg("فعّل المساعدة من الإعدادات أولًا.","bad");
+ if(S.helpUsed)return msg("استخدمت المساعدة في هذا السؤال.","bad");
+ const remaining=S.question.a.filter((_,i)=>!S.found.includes(i));
+ if(!remaining.length)return;
+ const item=remaining[Math.floor(Math.random()*remaining.length)];
+ S.helpUsed=true;
+ msg("💡 تلميح: الإجابة تبدأ بحرف "+item[0].trim()[0],"good");
+}
+function double(){
+ if(!S.extras.includes("double"))return msg("فعّل المضاعفة من الإعدادات أولًا.","bad");
+ if(S.double)return msg("المضاعفة مفعّلة بالفعل.","good");
+ S.double=true;$("doubleBtn").textContent="💎 مفعّلة";
+ msg("الإجابة الصحيحة القادمة لك بنقاط مضاعفة!","good");
+}
+function steal(){
+ if(!S.extras.includes("steal"))return msg("فعّل سرقة النقاط من الإعدادات أولًا.","bad");
+ if(S.stealUsed)return msg("استخدمت السرقة في هذا السؤال.","bad");
+ const others=S.teams.map((t,i)=>({...t,index:i})).filter(t=>t.index!==S.turn).sort((a,b)=>b.score-a.score);
+ if(!others.length||others[0].score<=0)return msg("لا توجد نقاط متاحة للسرقة.","bad");
+ const victim=others[0],amount=Math.min(10,victim.score);
+ S.teams[victim.index].score-=amount;
+ S.teams[S.turn].score+=amount;S.stealUsed=true;
+ scores();msg("🕵️ تمت سرقة "+amount+" نقطة من "+victim.name,"good");
+}
+function skip(){
+ stopTimer();msg("تم تخطي السؤال.","bad");setTimeout(nextRound,700);
+}
+function finishGame(){
+ stopTimer();S.over=true;
+ $("game").classList.add("hidden");$("results").classList.remove("hidden");
+ const sorted=[...S.teams].sort((a,b)=>b.score-a.score);
+ $("finalScores").innerHTML="";
+ sorted.forEach((t,i)=>{
+  const row=document.createElement("div");row.className="result-row";
+  const name=document.createElement("span");name.innerHTML="";
+  name.textContent=(i===0?"🥇 ":"")+t.name;
+  const score=document.createElement("strong");score.textContent=t.score+" نقطة";
+  row.append(name,score);$("finalScores").appendChild(row);
+ });
+ $("winnerText").textContent=sorted.length&&sorted[0].score===sorted[1]?.score?"🤝 تعادل!":"الفائز: "+(sorted[0]?.name||"");
+}
+function backToSetup(){
+ stopTimer();S.over=true;
+ $("game").classList.add("hidden");$("results").classList.add("hidden");
+ $("setup").classList.remove("hidden");
+}
 
- if(found.
+/* اختيار الأنماط */
+document.querySelectorAll("#modes .choice").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll("#modes .choice").forEach(x=>x.classList.remove("selected"));
+  b.classList.add("selected");
+ });
+});
+/* تفعيل الإضافات */
+document.querySelectorAll("#extras .extra").forEach(b=>{
+ b.addEventListener("click",()=>b.classList.toggle("selected"));
+});
+
+/* ربط أزرار اللعبة */
+$("startBtn").addEventListener("click",startGame);
+$("submitBtn").addEventListener("click",submitAnswer);
+$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitAnswer();});
+$("helpBtn").addEventListener("click",help);
+$("doubleBtn").addEventListener("click",double);
+$("stealBtn").addEventListener("click",steal);
+$("skipBtn").addEventListener("click",skip);
+$("endBtn").addEventListener("click",finishGame);
+$("showResultsBtn").addEventListener("click",()=>{
+ const text=S.teams.map(t=>t.name+" : "+t.score+" نقطة").join(" | ");
+ msg(text);
+});
+$("againBtn").addEventListener("click",startGame);
+$("backBtn").addEventListener("click",backToSetup);
+</script>
+</body>
+</html>
