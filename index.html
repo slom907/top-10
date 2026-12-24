@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ألعاب الاستراحة - توب 10</title>
+  <title>لعبة لقطة</title>
   
   <!-- خط تجوال / كايرو العربي العصري -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +67,6 @@
       overflow-x: hidden;
     }
 
-    /* تأثيرات البطاقة ثلاثية الأبعاد (Flip Card) */
     .flip-card {
       perspective: 1000px;
       cursor: pointer;
@@ -116,7 +115,6 @@
       transform: rotateY(180deg);
     }
 
-    /* اهتزاز عند الإجابة الخاطئة */
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
@@ -128,7 +126,6 @@
       animation: shake 0.45s ease-in-out;
     }
 
-    /* ظهور ناعم للشاشات */
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
@@ -137,7 +134,6 @@
       animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* توهج زر البداية */
     .btn-glow-gold {
       background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
       box-shadow: 0 8px 25px rgba(245, 158, 11, 0.32);
@@ -162,7 +158,6 @@
       transform: translateY(-2px);
     }
 
-    /* كانفاس الاحتفالية */
     #confetti-canvas {
       position: fixed;
       top: 0;
@@ -173,7 +168,6 @@
       z-index: 60;
     }
 
-    /* شريط تمرير أنيق */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -188,10 +182,9 @@
 </head>
 <body class="flex flex-col min-h-screen">
 
-  <!-- كانفاس احتفالية الفوز -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- إشعار Toast مخصص (بديل alert) -->
+  <!-- إشعار Toast -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
     <div id="toast-content" class="px-5 py-3 rounded-2xl shadow-2xl border text-sm font-bold flex items-center gap-2.5 backdrop-blur-md">
       <i id="toast-icon" class="fa-solid fa-circle-info"></i>
@@ -207,18 +200,16 @@
       </div>
       <div>
         <div class="text-base sm:text-lg font-black leading-tight bg-gradient-to-l from-amber-300 via-orange-300 to-white bg-clip-text text-transparent">
-          ألعاب الاستراحة
+          لعبة لقطة
         </div>
-        <div class="text-xs text-purple-300 font-semibold -mt-0.5">لعبة توب 10 الجماعية</div>
+        <div class="text-xs text-purple-300 font-semibold -mt-0.5">تحدي التوب 10 الجماعي</div>
       </div>
     </button>
 
     <div class="flex items-center gap-2">
-      <!-- زر كتم/تشغيل الصوت -->
       <button id="sound-toggle-btn" onclick="toggleSound()" title="الصوت" class="w-10 h-10 rounded-xl bg-night-800/90 border border-purple-500/30 text-amber-400 hover:bg-night-700 flex items-center justify-center transition">
         <i id="sound-icon" class="fa-solid fa-volume-high"></i>
       </button>
-      <!-- زر الرئيسية (يظهر في الشاشات الفرعية) -->
       <button id="home-nav-btn" onclick="goHome()" class="hidden px-3.5 h-10 rounded-xl bg-night-800/90 border border-white/10 text-slate-200 hover:bg-night-700 text-xs font-bold flex items-center gap-1.5 transition">
         <i class="fa-solid fa-house"></i>
         <span class="hidden sm:inline">الرئيسية</span>
@@ -229,28 +220,21 @@
   <!-- المحتوى الرئيسي -->
   <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-4 flex flex-col justify-center">
 
-    <!-- ========================================== -->
-    <!-- 1. الشاشة الرئيسية (Home Screen)            -->
-    <!-- ========================================== -->
+    <!-- 1. الشاشة الرئيسية -->
     <section id="screen-home" class="screen-enter w-full max-w-2xl mx-auto text-center">
-      <!-- شارة ترحيبية -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-200 text-xs font-bold mb-5">
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span>جمعتكم أمتع مع تحديات الاستراحة</span>
+        <span>جمعتكم أمتع مع لعبة لقطة</span>
       </div>
 
-      <!-- العنوان الرئيسي -->
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 leading-tight">
-        <span class="text-white">لعبة</span>
-        <span class="bg-gradient-to-l from-amber-300 via-orange-400 to-purple-400 bg-clip-text text-transparent"> توب 10 </span>
+        <span class="bg-gradient-to-l from-amber-300 via-orange-400 to-purple-400 bg-clip-text text-transparent"> لعبة لقطة </span>
       </h1>
       <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
         خمّن الإجابات العشرة الأكثر شهرة في كل فئة! كل ما كانت الإجابة أصعب وأبعد في الترتيب، كل ما كسب فريقك نقاط أكثر.
       </p>
 
-      <!-- الخيارات الثلاثة -->
       <div class="space-y-4">
-        <!-- الخيار 1: ابدأ اللعب (شاشة واحدة / فرق) -->
         <button onclick="openSetupScreen()" class="w-full btn-glow-gold text-night-950 font-black py-4 px-6 rounded-2xl text-lg flex items-center justify-between group">
           <div class="flex items-center gap-3.5 text-right">
             <div class="w-12 h-12 rounded-xl bg-black/15 flex items-center justify-center text-xl">
@@ -264,7 +248,6 @@
           <i class="fa-solid fa-arrow-left text-xl group-hover:-translate-x-1 transition"></i>
         </button>
 
-        <!-- الخيار 2: سوّ غرفة جديدة -->
         <button onclick="createRoom()" class="w-full btn-glow-purple text-white font-bold py-4 px-6 rounded-2xl text-lg flex items-center justify-between group">
           <div class="flex items-center gap-3.5 text-right">
             <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-xl">
@@ -278,7 +261,6 @@
           <i class="fa-solid fa-arrow-left text-xl group-hover:-translate-x-1 transition"></i>
         </button>
 
-        <!-- الخيار 3: ادخل بكود -->
         <div class="bg-night-800/85 border border-purple-500/25 rounded-2xl p-4 sm:p-5 backdrop-blur-md">
           <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
             <div class="flex-1 text-right">
@@ -296,7 +278,6 @@
         </div>
       </div>
 
-      <!-- ملاحظة أسفل الشاشة الرئيسية -->
       <div class="mt-8 p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-400 leading-relaxed flex items-start gap-2.5 text-right">
         <i class="fa-solid fa-circle-info text-amber-400 mt-0.5 shrink-0"></i>
         <span>
@@ -305,9 +286,7 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 2. شاشة الغرفة التجريبية (Room Lobby)       -->
-    <!-- ========================================== -->
+    <!-- 2. شاشة الغرفة التجريبية -->
     <section id="screen-room" class="hidden screen-enter w-full max-w-xl mx-auto">
       <div class="bg-night-800/90 border border-purple-500/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl backdrop-blur-md">
         <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-amber-500 flex items-center justify-center text-2xl text-white shadow-lg mb-4">
@@ -316,7 +295,6 @@
         <h2 id="room-title" class="text-2xl font-black text-white mb-1">غرفة اللعب جاهزة!</h2>
         <p id="room-subtitle" class="text-slate-400 text-sm mb-6">شارك هذا الكود مع أخوياك أو ابدأ التحدي الآن</p>
 
-        <!-- بطاقة كود الغرفة -->
         <div class="bg-night-950/90 border-2 border-dashed border-amber-400/50 rounded-2xl p-5 mb-6">
           <div class="text-xs text-amber-300/80 font-bold mb-1">كود الغرفة</div>
           <div id="room-code-display" class="text-4xl sm:text-5xl font-black tracking-[0.35em] text-amber-400 select-all">
@@ -328,12 +306,9 @@
           </button>
         </div>
 
-        <!-- اللاعبون المتواجدون (محاكاة) -->
         <div class="text-right mb-6">
           <div class="text-xs font-bold text-purple-300 mb-2">حالة الغرفة (محاكاة محلية):</div>
-          <div id="room-players-list" class="grid grid-cols-2 gap-2.5">
-            <!-- تُملأ برمجياً -->
-          </div>
+          <div id="room-players-list" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3">
@@ -348,9 +323,7 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 3. شاشة إعداد الفرق (Team Setup)            -->
-    <!-- ========================================== -->
+    <!-- 3. شاشة إعداد الفرق -->
     <section id="screen-setup" class="hidden screen-enter w-full max-w-2xl mx-auto">
       <div class="bg-night-800/90 border border-purple-500/30 rounded-3xl p-5 sm:p-8 shadow-2xl backdrop-blur-md">
         <div class="flex items-center justify-between mb-6">
@@ -363,7 +336,6 @@
           </div>
         </div>
 
-        <!-- قائمة الفرق -->
         <div class="mb-6">
           <div class="flex items-center justify-between mb-3">
             <label class="text-sm font-bold text-purple-200">
@@ -373,22 +345,16 @@
               <i class="fa-solid fa-plus"></i> إضافة فريق
             </button>
           </div>
-          <div id="teams-inputs-container" class="space-y-3">
-            <!-- حقول الفرق تضاف برمجياً -->
-          </div>
+          <div id="teams-inputs-container" class="space-y-3"></div>
         </div>
 
-        <!-- اختيار الفئة -->
         <div class="mb-6">
           <label for="category-select" class="block text-sm font-bold text-purple-200 mb-2">
             <i class="fa-solid fa-layer-group ml-1 text-amber-400"></i> اختر الفئة للبداية
           </label>
-          <select id="category-select" class="w-full bg-night-950/90 border border-white/15 focus:border-amber-400 rounded-2xl px-4 py-3.5 text-sm font-bold text-white outline-none transition">
-            <!-- تضاف الخيارات برمجياً -->
-          </select>
+          <select id="category-select" class="w-full bg-night-950/90 border border-white/15 focus:border-amber-400 rounded-2xl px-4 py-3.5 text-sm font-bold text-white outline-none transition"></select>
         </div>
 
-        <!-- زر بدء اللعبة -->
         <button onclick="startGame()" class="w-full btn-glow-gold text-night-950 font-black py-4 rounded-2xl text-lg flex items-center justify-center gap-2.5">
           <i class="fa-solid fa-rocket"></i>
           <span>انطلق للتحدي!</span>
@@ -396,28 +362,25 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 4. شاشة اللعب (Game Screen)                 -->
-    <!-- ========================================== -->
+    <!-- 4. شاشة اللعب -->
     <section id="screen-game" class="hidden screen-enter w-full max-w-4xl mx-auto">
       
       <!-- شريط النتائج والمؤقت العلوي -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-4">
-        <!-- لوحة النتائج المباشرة -->
-        <div id="scoreboard" class="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <!-- بطاقات الفرق تضاف برمجياً -->
-        </div>
+        <div id="scoreboard" class="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
 
-        <!-- المؤقت الاختياري -->
         <div class="lg:col-span-3 bg-night-800/90 border border-purple-500/30 rounded-2xl p-3 flex items-center justify-between lg:flex-col lg:justify-center gap-2">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-stopwatch text-amber-400 text-lg"></i>
             <span id="timer-display" class="text-2xl font-black text-white tabular-nums">30</span>
             <span class="text-xs text-slate-400 font-bold">ث</span>
           </div>
+          <div id="timer-status-text" class="text-[11px] font-bold text-amber-300">
+            قراءة السؤال: 5 ث
+          </div>
           <div class="flex items-center gap-1.5">
             <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-bold transition">
-              تشغيل
+              إيقاف
             </button>
             <button onclick="setTimerPreset(30)" class="px-2 py-1.5 rounded-lg bg-night-950 hover:bg-night-700 text-slate-300 text-xs font-bold border border-white/10 transition">30</button>
             <button onclick="setTimerPreset(60)" class="px-2 py-1.5 rounded-lg bg-night-950 hover:bg-night-700 text-slate-300 text-xs font-bold border border-white/10 transition">60</button>
@@ -425,7 +388,7 @@
         </div>
       </div>
 
-      <!-- عنوان السؤال / الفئة الحالية -->
+      <!-- عنوان السؤال -->
       <div class="bg-gradient-to-l from-purple-900/70 via-night-800/95 to-night-800/95 border border-purple-400/35 rounded-3xl p-4 sm:p-5 mb-4 text-center shadow-xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold mb-2">
           <span id="question-counter">سؤال 1 من 10</span>
@@ -442,897 +405,6 @@
         <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1">
             <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input id="guess-input" type="text" autocomplete="off" placeholder="اكتب تخمينك هنا (مثال: كبسة، جريش، ميسي)..."
-              class="w-full bg-night-950/90 border-2 border-purple-500/40 focus:border-amber-400 rounded-2xl pr-11 pl-4 py-3.5 text-base font-bold text-white outline-none transition placeholder:text-slate-500 placeholder:font-normal" />
-          </div>
-          <button type="submit" class="btn-glow-gold text-night-950 font-black px-7 py-3.5 rounded-2xl text-base flex items-center justify-center gap-2 shrink-0">
-            <i class="fa-solid fa-check"></i>
-            <span>تأكيد الإجابة</span>
-          </button>
-        </div>
-      </form>
-
-      <!-- لوحة البطاقات الـ 10 -->
-      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-        <!-- البطاقات الـ 10 تُنشأ برمجياً -->
-      </div>
-
-      <!-- أزرار التحكم للمضيف -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <button onclick="wrongAnswerNextTurn()" class="py-3 px-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-xmark"></i>
-          <span>أخطأ / التالي</span>
-        </button>
-        <button onclick="revealAllCards()" class="py-3 px-3 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/40 text-purple-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-eye"></i>
-          <span>كشف الكل</span>
-        </button>
-        <button onclick="nextQuestion()" class="py-3 px-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-forward-step"></i>
-          <span>السؤال التالي</span>
-        </button>
-        <button onclick="endGame()" class="py-3 px-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-flag-checkered"></i>
-          <span>إنهاء وإعلان الفائز</span>
-        </button>
-      </div>
-      
-      <p class="text-center text-xs text-slate-400 mt-3">
-        <i class="fa-solid fa-hand-pointer ml-1 text-amber-400"></i>
-        تلميح للمضيف: يمكنك أيضاً الضغط مباشرة على أي بطاقة لكشفها وإضافة نقاطها للفريق الحالي.
-      </p>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 5. شاشة النهاية (Winner Screen)             -->
-    <!-- ========================================== -->
-    <section id="screen-winner" class="hidden screen-enter w-full max-w-xl mx-auto text-center">
-      <div class="bg-night-800/90 border border-amber-400/40 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-md">
-        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-purple-600 flex items-center justify-center text-4xl text-white shadow-xl mb-5 animate-bounce">
-          <i class="fa-solid fa-crown"></i>
-        </div>
-        <div class="text-xs font-bold text-amber-300 tracking-wider mb-1">ألف مبروك للفائز!</div>
-        <h2 id="winner-name" class="text-3xl sm:text-4xl font-black text-white mb-2">الفريق الأول</h2>
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black text-lg mb-6">
-          <i class="fa-solid fa-star"></i>
-          <span id="winner-score">0 نقطة</span>
-        </div>
-
-        <!-- الترتيب النهائي للفرق -->
-        <div id="final-standings" class="space-y-2.5 text-right mb-8">
-          <!-- يملأ برمجياً -->
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-3">
-          <button onclick="openSetupScreen()" class="flex-1 btn-glow-gold text-night-950 font-black py-3.5 rounded-2xl flex items-center justify-center gap-2">
-            <i class="fa-solid fa-rotate-right"></i>
-            <span>العب مرة ثانية</span>
-          </button>
-          <button onclick="goHome()" class="px-6 py-3.5 rounded-2xl bg-night-900 hover:bg-night-700 text-slate-200 font-bold border border-white/10 transition">
-            الرئيسية
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    /* =====================================================================
-       بنك الأسئلة: 10 قوائم عربية وسعودية ممتعة (كل قائمة 10 إجابات)
-       ===================================================================== */
-    const TOP10_DATA = [
-      {
-        title: "أشهر الأكلات الشعبية في السعودية",
-        answers: [
-          { text: "كبسة", alts: ["الكبسه", "كبسه"] },
-          { text: "جريش", alts: ["الجريش"] },
-          { text: "مندي", alts: ["المندي"] },
-          { text: "قرصان", alts: ["القرصان"] },
-          { text: "مضغوط", alts: ["المضغوط"] },
-          { text: "مرقوق", alts: ["المرقوق"] },
-          { text: "حنيني", alts: ["الحنيني"] },
-          { text: "مصابيب", alts: ["مراصيع", "المصابيب", "المراصيع"] },
-          { text: "سليق", alts: ["السليق"] },
-          { text: "عريكة", alts: ["العريكه", "عريكه"] }
-        ]
-      },
-      {
-        title: "أكثر أسباب التأخير عن الدوام",
-        answers: [
-          { text: "زحمة", alts: ["الزحمه", "زحمة السير", "الطريق"] },
-          { text: "نوم", alts: ["النوم", "راحت علي نومه", "نمت"] },
-          { text: "المنبه", alts: ["ما سمعت المنبه", "المنبه ما رن", "منبه"] },
-          { text: "سهر", alts: ["السهر", "سهرت"] },
-          { text: "بنشر", alts: ["البنشر", "السياره", "عطل بالسياره", "السيارة"] },
-          { text: "فطور", alts: ["الفطور", "القهوه", "قهوة"] },
-          { text: "بنزين", alts: ["البنزين", "المحطه"] },
-          { text: "عيال", alts: ["العيال", "المدرسه", "توصيل العيال", "الأبناء"] },
-          { text: "مطر", alts: ["المطر", "الجو"] },
-          { text: "مفاتيح", alts: ["المفتاح", "ضيعت المفتاح", "مفتاح السيارة"] }
-        ]
-      },
-      {
-        title: "أشهر تطبيقات الجوال في السعودية",
-        answers: [
-          { text: "واتساب", alts: ["واتس", "whatsapp"] },
-          { text: "تيك توك", alts: ["تيكتوك", "tiktok"] },
-          { text: "سناب شات", alts: ["سناب", "snapchat"] },
-          { text: "انستقرام", alts: ["انستا", "انستغرام", "instagram"] },
-          { text: "يوتيوب", alts: ["youtube"] },
-          { text: "اكس", alts: ["تويتر", "twitter", "x"] },
-          { text: "ابشر", alts: ["أبشر"] },
-          { text: "توكلنا", alts: ["تطبيق توكلنا"] },
-          { text: "جاهز", alts: ["هنقرستيشن", "توصيل"] },
-          { text: "تليجرام", alts: ["تيليجرام", "تلقرام", "telegram"] }
-        ]
-      },
-      {
-        title: "أشياء دايم تضيع في البيت",
-        answers: [
-          { text: "الريموت", alts: ["ريموت", "ريموت التلفزيون"] },
-          { text: "الشاحن", alts: ["شاحن", "سلك الشاحن"] },
-          { text: "المفتاح", alts: ["مفاتيح", "مفتاح"] },
-          { text: "الجوال", alts: ["جوال", "تلفون"] },
-          { text: "الشراب", alts: ["جورب", "شراريب", "شراب واحد"] },
-          { text: "السماعة", alts: ["سماعه", "ايربودز", "سماعات"] },
-          { text: "المحفظة", alts: ["محفظه", "بوك"] },
-          { text: "النظارة", alts: ["نظاره", "نظارات"] },
-          { text: "المقص", alts: ["مقص", "قلامة"] },
-          { text: "بطاقة الصراف", alts: ["البطاقه", "صراف", "الهويه"] }
-        ]
-      },
-      {
-        title: "أشهر لاعبين في تاريخ كرة القدم",
-        answers: [
-          { text: "ميسي", alts: ["ليونيل ميسي", "messi"] },
-          { text: "رونالدو", alts: ["كريستيانو", "كريستيانو رونالدو", "الدون", "ronaldo"] },
-          { text: "بيليه", alts: ["بيلي", "pele"] },
-          { text: "مارادونا", alts: ["maradona"] },
-          { text: "زيدان", alts: ["زين الدين زيدان", "zidane"] },
-          { text: "رونالدينهو", alts: ["رونالدينيو", "ronaldinho"] },
-          { text: "نيمار", alts: ["neymar"] },
-          { text: "مبابي", alts: ["mbappe"] },
-          { text: "محمد صلاح", alts: ["صلاح", "salah"] },
-          { text: "ماجد عبدالله", alts: ["ماجد", "سامي الجابر", "ياسر القحطاني", "سالم الدوسري"] }
-        ]
-      },
-      {
-        title: "أشياء ما تستغني عنها في الطلعات البرية (الكشتة)",
-        answers: [
-          { text: "قهوة", alts: ["القهوه", "دله", "دلة"] },
-          { text: "شاي", alts: ["شاهي", "الشاي", "براد"] },
-          { text: "حطب", alts: ["الحطب", "فحم", "نار"] },
-          { text: "ذبيحة", alts: ["لحم", "دجاج", "عشاء", "شوي"] },
-          { text: "فرشة", alts: ["فرشه", "زل", "رواق", "خيمه", "خيمة"] },
-          { text: "تمر", alts: ["التمر"] },
-          { text: "موية", alts: ["ماء", "مويه", "المويه"] },
-          { text: "قدر ضغط", alts: ["قدر", "عزبه", "عزبة"] },
-          { text: "لمبة", alts: ["اضاءه", "كشاف", "ليد"] },
-          { text: "ولاعة", alts: ["ولاعه", "كبريت", "منفاخ"] }
-        ]
-      },
-      {
-        title: "أشهر دول يسافرون لها السعوديين للسياحة",
-        answers: [
-          { text: "الامارات", alts: ["دبي", "امارات"] },
-          { text: "تركيا", alts: ["اسطنبول", "طرابزون"] },
-          { text: "مصر", alts: ["القاهره", "شرم الشيخ"] },
-          { text: "بريطانيا", alts: ["لندن"] },
-          { text: "تايلاند", alts: ["بانكوك", "بوكيت"] },
-          { text: "اندونيسيا", alts: ["بالي", "جاكرتا"] },
-          { text: "ماليزيا", alts: ["كوالالمبور"] },
-          { text: "البحرين", alts: ["المنامه"] },
-          { text: "سويسرا", alts: ["انترلاكن", "جنيف"] },
-          { text: "فرنسا", alts: ["باريس"] }
-        ]
-      },
-      {
-        title: "أكثر جمل يقولونها الأمهات والآباء",
-        answers: [
-          { text: "سكر النور", alts: ["طف النور", "اللمبات", "الكهرباء"] },
-          { text: "اترك الجوال", alts: ["سيب الجوال", "كل وقتك عالجوال", "الجوال"] },
-          { text: "رتب غرفتك", alts: ["نظف غرفتك", "الغرفه"] },
-          { text: "نم بدري", alts: ["ارقد", "نام", "وراك دوام"] },
-          { text: "لا تسهر", alts: ["السهر"] },
-          { text: "ذاكر", alts: ["ادرس", "اختبارات"] },
-          { text: "البيت مو فندق", alts: ["فندق"] },
-          { text: "يوم كنا بعمركم", alts: ["ايامنا"] },
-          { text: "خذ جاكيت", alts: ["تدف", "الجو بارد"] },
-          { text: "رد على جوالك", alts: ["ليش ما ترد", "ما ترد"] }
-        ]
-      },
-      {
-        title: "أشهر ماركات السيارات في الشوارع السعودية",
-        answers: [
-          { text: "تويوتا", alts: ["كامري", "هايلكس", "لاندكروزر", "toyota"] },
-          { text: "هيونداي", alts: ["سوناتا", "النترا", "اكسنت", "hyundai"] },
-          { text: "نيسان", alts: ["باترول", "التيما", "nissan"] },
-          { text: "فورد", alts: ["تورس", "ford"] },
-          { text: "شيفروليه", alts: ["شفر", "تاهو", "chevrolet"] },
-          { text: "كيا", alts: ["kia", "كادينزا"] },
-          { text: "لكزس", alts: ["lexus"] },
-          { text: "مرسيدس", alts: ["mercedes"] },
-          { text: "بي ام دبليو", alts: ["بي ام", "bmw"] },
-          { text: "مازدا", alts: ["mazda"] }
-        ]
-      },
-      {
-        title: "أشياء تشيلها معك إذا سافرت",
-        answers: [
-          { text: "الجواز", alts: ["جواز السفر", "جواز"] },
-          { text: "الجوال", alts: ["جوال", "شاحن", "باور بانك"] },
-          { text: "ملابس", alts: ["شنطه", "ثوب", "هدوم"] },
-          { text: "فلوس", alts: ["بطاقه", "كاش", "صراف"] },
-          { text: "عطر", alts: ["عطور"] },
-          { text: "نظارة شمسية", alts: ["نظاره"] },
-          { text: "فرشاة اسنان", alts: ["معجون", "ادوات نظافه"] },
-          { text: "ادوية", alts: ["دواء", "بندول"] },
-          { text: "سماعة", alts: ["سماعات", "ايربودز"] },
-          { text: "شماغ", alts: ["عقال", "حذاء", "جزمة"] }
-        ]
-      }
-    ];
-
-    /* =====================================================================
-       حالة التطبيق (State)
-       ===================================================================== */
-    let state = {
-      soundEnabled: true,
-      teams: [
-        { name: "فريق الصقور", score: 0 },
-        { name: "فريق النمور", score: 0 }
-      ],
-      currentTeamIndex: 0,
-      currentQuestionIndex: 0,
-      revealedCards: new Array(10).fill(false),
-      roomCode: "",
-      timerSeconds: 30,
-      timerPreset: 30,
-      timerInterval: null,
-      timerRunning: false,
-      questionOrder: []
-    };
-
-    const TEAM_COLORS = [
-      { border: 'border-amber-400', bg: 'bg-amber-500/15', text: 'text-amber-300', dot: 'bg-amber-400' },
-      { border: 'border-purple-400', bg: 'bg-purple-500/15', text: 'text-purple-300', dot: 'bg-purple-400' },
-      { border: 'border-emerald-400', bg: 'bg-emerald-500/15', text: 'text-emerald-300', dot: 'bg-emerald-400' },
-      { border: 'border-sky-400', bg: 'bg-sky-500/15', text: 'text-sky-300', dot: 'bg-sky-400' }
-    ];
-
-    /* =====================================================================
-       المؤثرات الصوتية باستخدام Tone.js
-       ===================================================================== */
-    let synth = null;
-    function ensureAudio() {
-      if (!state.soundEnabled) return false;
-      try {
-        if (Tone.context.state !== 'running') {
-          Tone.start();
-        }
-        if (!synth) {
-          synth = new Tone.PolySynth(Tone.Synth).toDestination();
-          synth.volume.value = -8;
-        }
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function playSound(type) {
-      if (!ensureAudio()) return;
-      try {
-        const now = Tone.now();
-        if (type === 'correct') {
-          synth.triggerAttackRelease("C5", "0.1", now);
-          synth.triggerAttackRelease("E5", "0.1", now + 0.08);
-          synth.triggerAttackRelease("G5", "0.2", now + 0.16);
-        } else if (type === 'wrong') {
-          synth.triggerAttackRelease("E3", "0.15", now);
-          synth.triggerAttackRelease("C3", "0.25", now + 0.12);
-        } else if (type === 'flip') {
-          synth.triggerAttackRelease("A4", "0.08", now);
-        } else if (type === 'win') {
-          const notes = ["C5", "E5", "G5", "C6"];
-          notes.forEach((n, i) => synth.triggerAttackRelease(n, "0.2", now + i * 0.1));
-        } else if (type === 'tick') {
-          synth.triggerAttackRelease("C6", "0.03", now);
-        }
-      } catch (e) {}
-    }
-
-    function toggleSound() {
-      state.soundEnabled = !state.soundEnabled;
-      const icon = document.getElementById('sound-icon');
-      icon.className = state.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
-      showToast(state.soundEnabled ? 'تم تشغيل الصوت' : 'تم كتم الصوت', 'info');
-    }
-
-    /* =====================================================================
-       إدارة الإشعارات (Toast) والتنقل بين الشاشات
-       ===================================================================== */
-    let toastTimeout;
-    function showToast(message, type = 'info') {
-      const toast = document.getElementById('toast');
-      const content = document.getElementById('toast-content');
-      const icon = document.getElementById('toast-icon');
-      const msg = document.getElementById('toast-message');
-
-      msg.textContent = message;
-      content.className = 'px-5 py-3 rounded-2xl shadow-2xl border text-sm font-bold flex items-center gap-2.5 backdrop-blur-md ';
-      
-      if (type === 'success') {
-        content.className += 'bg-emerald-950/90 border-emerald-400/50 text-emerald-200';
-        icon.className = 'fa-solid fa-circle-check text-emerald-400';
-      } else if (type === 'error') {
-        content.className += 'bg-rose-950/90 border-rose-400/50 text-rose-200';
-        icon.className = 'fa-solid fa-circle-xmark text-rose-400';
-      } else if (type === 'warning') {
-        content.className += 'bg-amber-950/90 border-amber-400/50 text-amber-200';
-        icon.className = 'fa-solid fa-triangle-exclamation text-amber-400';
-      } else {
-        content.className += 'bg-night-800/95 border-purple-400/40 text-purple-100';
-        icon.className = 'fa-solid fa-circle-info text-amber-400';
-      }
-
-      toast.classList.remove('opacity-0', '-translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', '-translate-y-4');
-      }, 2400);
-    }
-
-    function showScreen(screenId) {
-      stopTimer();
-      stopConfetti();
-      ['screen-home', 'screen-room', 'screen-setup', 'screen-game', 'screen-winner'].forEach(id => {
-        const el = document.getElementById(id);
-        if (id === screenId) {
-          el.classList.remove('hidden');
-          // إعادة تشغيل الأنميشن
-          el.classList.remove('screen-enter');
-          void el.offsetWidth;
-          el.classList.add('screen-enter');
-        } else {
-          el.classList.add('hidden');
-        }
-      });
-
-      const homeNavBtn = document.getElementById('home-nav-btn');
-      if (screenId === 'screen-home') {
-        homeNavBtn.classList.add('hidden');
-      } else {
-        homeNavBtn.classList.remove('hidden');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function goHome() {
-      showScreen('screen-home');
-    }
-
-    /* =====================================================================
-       وظائف الغرفة (إنشاء / نسخ / دخول)
-       ===================================================================== */
-    function generateRoomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = '';
-      for (let i = 0; i < 4; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return code;
-    }
-
-    function createRoom() {
-      state.roomCode = generateRoomCode();
-      document.getElementById('room-title').textContent = 'غرفة اللعب جاهزة!';
-      document.getElementById('room-subtitle').textContent = 'شارك الكود مع أخوياك أو ابدأ التحدي على نفس الشاشة';
-      document.getElementById('room-code-display').textContent = state.roomCode;
-      
-      const playersList = document.getElementById('room-players-list');
-      playersList.innerHTML = `
-        <div class="bg-night-950/70 border border-amber-400/30 rounded-xl p-2.5 flex items-center gap-2 text-xs font-bold text-amber-200">
-          <i class="fa-solid fa-crown text-amber-400"></i> أنت (المضيف)
-        </div>
-        <div class="bg-night-950/40 border border-white/10 border-dashed rounded-xl p-2.5 flex items-center gap-2 text-xs text-slate-400">
-          <i class="fa-solid fa-spinner fa-spin"></i> بانتظار اللاعبين...
-        </div>
-      `;
-      showScreen('screen-room');
-    }
-
-    function joinRoomByCode() {
-      const input = document.getElementById('join-code-input');
-      const code = input.value.trim().toUpperCase();
-      if (code.length < 3) {
-        showToast('أدخل كود غرفة صحيح (3 أو 4 حروف/أرقام)', 'warning');
-        input.focus();
-        return;
-      }
-      state.roomCode = code;
-      document.getElementById('room-title').textContent = 'دخلت الغرفة كضيف';
-      document.getElementById('room-subtitle').textContent = 'هذا وضع تجريبي لمحاكاة الانضمام للغرفة';
-      document.getElementById('room-code-display').textContent = state.roomCode;
-      
-      const playersList = document.getElementById('room-players-list');
-      playersList.innerHTML = `
-        <div class="bg-night-950/70 border border-purple-400/30 rounded-xl p-2.5 flex items-center gap-2 text-xs font-bold text-purple-200">
-          <i class="fa-solid fa-user text-purple-400"></i> المضيف
-        </div>
-        <div class="bg-night-950/70 border border-emerald-400/30 rounded-xl p-2.5 flex items-center gap-2 text-xs font-bold text-emerald-200">
-          <i class="fa-solid fa-circle-check text-emerald-400"></i> أنت (ضيف)
-        </div>
-      `;
-      showScreen('screen-room');
-    }
-
-    function copyRoomCode() {
-      const code = state.roomCode || document.getElementById('room-code-display').textContent.trim();
-      const temp = document.createElement('textarea');
-      temp.value = code;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast(`تم نسخ الكود: ${code}`, 'success');
-      } catch (e) {
-        showToast('تعذّر النسخ التلقائي، انسخه يدوياً', 'warning');
-      }
-      document.body.removeChild(temp);
-    }
-
-    /* =====================================================================
-       إعداد الفرق والفئات
-       ===================================================================== */
-    function openSetupScreen() {
-      renderTeamInputs();
-      populateCategorySelect();
-      showScreen('screen-setup');
-    }
-
-    function populateCategorySelect() {
-      const select = document.getElementById('category-select');
-      select.innerHTML = `<option value="random">🎲 عشوائي (كل الأسئلة بترتيب ممتع)</option>`;
-      TOP10_DATA.forEach((item, index) => {
-        const opt = document.createElement('option');
-        opt.value = index;
-        opt.textContent = `${index + 1}. ${item.title}`;
-        select.appendChild(opt);
-      });
-    }
-
-    function renderTeamInputs() {
-      const container = document.getElementById('teams-inputs-container');
-      container.innerHTML = '';
-      state.teams.forEach((team, idx) => {
-        const color = TEAM_COLORS[idx % TEAM_COLORS.length];
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2.5';
-        row.innerHTML = `
-          <div class="w-4 h-4 rounded-full ${color.dot} shrink-0"></div>
-          <input type="text" value="${team.name}" onchange="updateTeamName(${idx}, this.value)"
-            placeholder="اسم الفريق ${idx + 1}"
-            class="flex-1 bg-night-950/90 border border-white/15 focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none transition" />
-          ${state.teams.length > 2 ? `
-            <button onclick="removeTeamInput(${idx})" class="w-10 h-10 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 flex items-center justify-center transition">
-              <i class="fa-solid fa-trash-can text-xs"></i>
-            </button>
-          ` : ''}
-        `;
-        container.appendChild(row);
-      });
-
-      const addBtn = document.getElementById('add-team-btn');
-      addBtn.style.display = state.teams.length >= 4 ? 'none' : 'inline-flex';
-    }
-
-    function updateTeamName(idx, val) {
-      state.teams[idx].name = val.trim() || `الفريق ${idx + 1}`;
-    }
-
-    function addTeamInput() {
-      if (state.teams.length >= 4) return;
-      const defaultNames = ["فريق الصقور", "فريق النمور", "فريق الأسود", "فريق الذئاب"];
-      state.teams.push({ name: defaultNames[state.teams.length] || `الفريق ${state.teams.length + 1}`, score: 0 });
-      renderTeamInputs();
-    }
-
-    function removeTeamInput(idx) {
-      if (state.teams.length <= 2) return;
-      state.teams.splice(idx, 1);
-      renderTeamInputs();
-    }
-
-    /* =====================================================================
-       بدء اللعبة وتشغيل الأسئلة والبطاقات
-       ===================================================================== */
-    function startGame() {
-      // تصفير النقاط
-      state.teams.forEach(t => t.score = 0);
-      state.currentTeamIndex = 0;
-
-      // تجهيز ترتيب الأسئلة
-      const choice = document.getElementById('category-select').value;
-      const indices = TOP10_DATA.map((_, i) => i);
-      if (choice === 'random') {
-        for (let i = indices.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [indices[i], indices[j]] = [indices[j], indices[i]];
-        }
-        state.questionOrder = indices;
-      } else {
-        const startIdx = parseInt(choice, 10);
-        state.questionOrder = [startIdx, ...indices.filter(i => i !== startIdx)];
-      }
-
-      state.currentQuestionIndex = 0;
-      loadQuestion();
-      showScreen('screen-game');
-      setTimerPreset(30);
-    }
-
-    function loadQuestion() {
-      stopTimer();
-      state.timerSeconds = state.timerPreset;
-      updateTimerDisplay();
-
-      state.revealedCards = new Array(10).fill(false);
-      const qData = TOP10_DATA[state.questionOrder[state.currentQuestionIndex]];
-
-      document.getElementById('question-counter').textContent = `سؤال ${state.currentQuestionIndex + 1} من ${TOP10_DATA.length}`;
-      document.getElementById('question-title').textContent = qData.title;
-      document.getElementById('guess-input').value = '';
-
-      renderScoreboard();
-      renderCardsGrid();
-    }
-
-    function renderScoreboard() {
-      const board = document.getElementById('scoreboard');
-      board.innerHTML = '';
-      state.teams.forEach((team, idx) => {
-        const isCurrent = idx === state.currentTeamIndex;
-        const color = TEAM_COLORS[idx % TEAM_COLORS.length];
-        const card = document.createElement('div');
-        card.onclick = () => {
-          state.currentTeamIndex = idx;
-          renderScoreboard();
-        };
-        card.className = `cursor-pointer rounded-2xl p-3 border transition-all flex flex-col justify-between ${
-          isCurrent
-            ? `${color.bg} ${color.border} shadow-lg scale-[1.02]`
-            : 'bg-night-800/80 border-white/10 opacity-75 hover:opacity-100'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-1 mb-1">
-            <span class="text-xs font-bold ${isCurrent ? color.text : 'text-slate-300'} truncate">${team.name}</span>
-            ${isCurrent ? `<span class="w-2 h-2 rounded-full ${color.dot} animate-pulse shrink-0"></span>` : ''}
-          </div>
-          <div class="text-xl sm:text-2xl font-black text-white tabular-nums">${team.score} <span class="text-[10px] font-bold text-slate-400">نقطة</span></div>
-        `;
-        board.appendChild(card);
-      });
-
-      const currentTeam = state.teams[state.currentTeamIndex];
-      document.getElementById('current-turn-badge').textContent = `دور: ${currentTeam.name}`;
-    }
-
-    function renderCardsGrid() {
-      const grid = document.getElementById('cards-grid');
-      grid.innerHTML = '';
-      const qData = TOP10_DATA[state.questionOrder[state.currentQuestionIndex]];
-
-      qData.answers.forEach((ans, idx) => {
-        const rank = idx + 1;
-        const points = rank * 10; // من 10 إلى 100 نقطة (الأصعب نقاطه أكثر)
-        const isRevealed = state.revealedCards[idx];
-
-        const wrapper = document.createElement('div');
-        wrapper.id = `card-${idx}`;
-        wrapper.className = `flip-card h-16 sm:h-[4.5rem] ${isRevealed ? 'flipped' : ''}`;
-        wrapper.onclick = () => hostToggleCard(idx);
-
-        wrapper.innerHTML = `
-          <div class="flip-card-inner">
-            <!-- الوجه الأمامي (المقلوب) -->
-            <div class="flip-card-front">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-base font-black text-amber-300">
-                  ${rank}
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-slate-400">إجابة مخفية #${rank}</span>
-              </div>
-              <div class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-black">
-                ${points} نقطة
-              </div>
-            </div>
-
-            <!-- الوجه الخلفي (المكشوف) -->
-            <div class="flip-card-back">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-amber-400 text-night-950 flex items-center justify-center text-base font-black shadow">
-                  ${rank}
-                </div>
-                <span class="text-base sm:text-lg font-black text-white">${ans.text}</span>
-              </div>
-              <div class="px-2.5 py-1 rounded-lg bg-black/25 border border-amber-300/40 text-amber-200 text-xs font-black">
-                +${points}
-              </div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(wrapper);
-      });
-    }
-
-    function hostToggleCard(idx) {
-      if (state.revealedCards[idx]) return; // مكشوفة مسبقاً
-      revealCard(idx, true);
-    }
-
-    function revealCard(idx, awardPoints = true) {
-      if (state.revealedCards[idx]) return;
-      state.revealedCards[idx] = true;
-      const cardEl = document.getElementById(`card-${idx}`);
-      if (cardEl) cardEl.classList.add('flipped');
-
-      const points = (idx + 1) * 10;
-      if (awardPoints) {
-        const team = state.teams[state.currentTeamIndex];
-        team.score += points;
-        renderScoreboard();
-        playSound('correct');
-        showToast(`إجابة صحيحة! +${points} نقطة لـ ${team.name}`, 'success');
-      } else {
-        playSound('flip');
-      }
-    }
-
-    /* =====================================================================
-       تطبيع النصوص العربية للمطابقة الذكية
-       ===================================================================== */
-    function normalizeArabic(str) {
-      if (!str) return '';
-      return str
-        .toString()
-        .trim()
-        .toLowerCase()
-        // إزالة التشكيل والتطويل
-        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-        // توحيد الهمزات والألف
-        .replace(/[إأآا]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ؤ/g, 'و')
-        .replace(/ئ/g, 'ي')
-        .replace(/ة/g, 'ه')
-        // إزالة الـ التعريف في بداية الكلمات
-        .replace(/^ال(?=\S{2,})/, '')
-        .replace(/\s+ال(?=\S{2,})/g, ' ')
-        // إزالة المسافات الزائدة
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function submitGuess(event) {
-      event.preventDefault();
-      const input = document.getElementById('guess-input');
-      const rawGuess = input.value.trim();
-      if (!rawGuess) return;
-
-      const normGuess = normalizeArabic(rawGuess);
-      const qData = TOP10_DATA[state.questionOrder[state.currentQuestionIndex]];
-
-      let matchedIdx = -1;
-      for (let i = 0; i < qData.answers.length; i++) {
-        const ans = qData.answers[i];
-        const candidates = [ans.text, ...(ans.alts || [])].map(normalizeArabic);
-        if (candidates.some(c => c === normGuess || (normGuess.length >= 3 && (c.includes(normGuess) || normGuess.includes(c))))) {
-          matchedIdx = i;
-          break;
-        }
-      }
-
-      if (matchedIdx !== -1) {
-        if (state.revealedCards[matchedIdx]) {
-          showToast('هذه الإجابة مكشوفة مسبقاً! جرّب إجابة ثانية', 'warning');
-        } else {
-          revealCard(matchedIdx, true);
-          input.value = '';
-        }
-      } else {
-        playSound('wrong');
-        showToast('إجابة خاطئة! تم تمرير الدور للفريق التالي', 'error');
-        const form = document.getElementById('guess-form');
-        form.classList.remove('animate-shake');
-        void form.offsetWidth;
-        form.classList.add('animate-shake');
-        input.value = '';
-        nextTeamTurn();
-      }
-    }
-
-    function nextTeamTurn() {
-      state.currentTeamIndex = (state.currentTeamIndex + 1) % state.teams.length;
-      renderScoreboard();
-    }
-
-    function wrongAnswerNextTurn() {
-      playSound('wrong');
-      nextTeamTurn();
-      const team = state.teams[state.currentTeamIndex];
-      showToast(`الدور الآن عند: ${team.name}`, 'info');
-    }
-
-    function revealAllCards() {
-      const qData = TOP10_DATA[state.questionOrder[state.currentQuestionIndex]];
-      qData.answers.forEach((_, idx) => {
-        if (!state.revealedCards[idx]) {
-          setTimeout(() => revealCard(idx, false), idx * 70);
-        }
-      });
-      showToast('تم كشف جميع الإجابات', 'info');
-    }
-
-    function nextQuestion() {
-      if (state.currentQuestionIndex + 1 < TOP10_DATA.length) {
-        state.currentQuestionIndex++;
-        nextTeamTurn();
-        loadQuestion();
-      } else {
-        endGame();
-      }
-    }
-
-    /* =====================================================================
-       المؤقت الاختياري
-       ===================================================================== */
-    function updateTimerDisplay() {
-      const display = document.getElementById('timer-display');
-      display.textContent = state.timerSeconds;
-      if (state.timerSeconds <= 5 && state.timerSeconds > 0) {
-        display.className = 'text-2xl font-black text-rose-400 tabular-nums animate-pulse';
-      } else {
-        display.className = 'text-2xl font-black text-white tabular-nums';
-      }
-    }
-
-    function setTimerPreset(seconds) {
-      stopTimer();
-      state.timerPreset = seconds;
-      state.timerSeconds = seconds;
-      updateTimerDisplay();
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('timer-toggle-btn');
-      if (state.timerRunning) {
-        stopTimer();
-      } else {
-        if (state.timerSeconds <= 0) state.timerSeconds = state.timerPreset;
-        state.timerRunning = true;
-        btn.textContent = 'إيقاف';
-        state.timerInterval = setInterval(() => {
-          state.timerSeconds--;
-          updateTimerDisplay();
-          if (state.timerSeconds <= 5 && state.timerSeconds > 0) {
-            playSound('tick');
-          }
-          if (state.timerSeconds <= 0) {
-            stopTimer();
-            playSound('wrong');
-            showToast('انتهى الوقت!', 'warning');
-          }
-        }, 1000);
-      }
-    }
-
-    function stopTimer() {
-      clearInterval(state.timerInterval);
-      state.timerInterval = null;
-      state.timerRunning = false;
-      const btn = document.getElementById('timer-toggle-btn');
-      if (btn) btn.textContent = 'تشغيل';
-    }
-
-    /* =====================================================================
-       شاشة النهاية واحتفالية الكونفيتي (Confetti)
-       ===================================================================== */
-    function endGame() {
-      const sorted = [...state.teams].sort((a, b) => b.score - a.score);
-      const winner = sorted[0];
-
-      document.getElementById('winner-name').textContent = winner.name;
-      document.getElementById('winner-score').textContent = `${winner.score} نقطة`;
-
-      const standings = document.getElementById('final-standings');
-      standings.innerHTML = '';
-      sorted.forEach((team, idx) => {
-        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
-        const row = document.createElement('div');
-        row.className = `flex items-center justify-between p-3.5 rounded-2xl border ${
-          idx === 0
-            ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
-            : 'bg-night-950/70 border-white/10 text-slate-200'
-        }`;
-        row.innerHTML = `
-          <div class="flex items-center gap-3 font-bold">
-            <span class="text-xl">${medal}</span>
-            <span>${team.name}</span>
-          </div>
-          <div class="font-black tabular-nums">${team.score} نقطة</div>
-        `;
-        standings.appendChild(row);
-      });
-
-      showScreen('screen-winner');
-      playSound('win');
-      startConfetti();
-    }
-
-    // محرك كونفيتي خفيف وسلس على كانفاس
-    let confettiAnimId = null;
-    function startConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ['#f59e0b', '#fbbf24', '#8b5cf6', '#a855f7', '#10b981', '#f97316', '#f43f5e'];
-      const particles = Array.from({ length: 120 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        w: Math.random() * 10 + 5,
-        h: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speed: Math.random() * 3.5 + 2,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.15
-      }));
-
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.y += p.speed;
-          p.angle += p.spin;
-          if (p.y > canvas.height) {
-            p.y = -20;
-            p.x = Math.random() * canvas.width;
-          }
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        confettiAnimId = requestAnimationFrame(animate);
-      }
-      animate();
-    }
-
-    function stopConfetti() {
-      if (confettiAnimId) {
-        cancelAnimationFrame(confettiAnimId);
-        confettiAnimId = null;
-      }
-      const canvas = document.getElementById('confetti-canvas');
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-    }
-
-    window.addEventListener('resize', () => {
-      const canvas = document.getElementById('confetti-canvas');
-      if (confettiAnimId && canvas) {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-    });
-  </script>
-</body>
-</html> 
+            <input id="guess-input" type="text" autocomplete="off"
+              placeholder="اكتب تخمينك هنا (مثال: كبسة، جريش، ميسي)"
+              class="w-full bg-night-900/90 border border-purple-500/35 focus:border-amber
