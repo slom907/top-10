@@ -2,445 +2,579 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لقطة | تحدي الأصدقاء</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لقطة - لعبة التحدي</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#100d20;--panel:#1c1731;--purple:#8055e8;--gold:#ffc857;--muted:#aaa3bd}
-body{margin:0;background:radial-gradient(circle at top,#29204a,#100d20 65%);color:white;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input,select{font:inherit}
-button{border:0;cursor:pointer}
-.app{max-width:850px;margin:auto;padding:16px}
-header{text-align:center;padding:22px 8px}
-.logo{font-size:48px;font-weight:900;color:var(--gold);text-shadow:0 4px 25px #ffc85755}
-.tagline{color:var(--muted);margin-top:8px}
-.panel{background:var(--panel);border:1px solid #ffffff14;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 15px 40px #0003}
-h2{margin-top:0;color:var(--gold);font-size:21px}
-.field{margin:13px 0}
-label{display:block;margin-bottom:8px;color:#ddd}
-input,select{width:100%;padding:13px;border-radius:12px;background:#100d20;color:white;border:1px solid #ffffff25}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.choice{background:#292340;color:white;border:1px solid #ffffff17;border-radius:14px;padding:14px;text-align:right}
-.choice.selected{border:2px solid var(--gold);background:#45345c}
-.choice small{display:block;color:var(--muted);margin-top:5px}
-.primary{background:linear-gradient(110deg,#8055e8,#a46cf0);color:white;padding:14px 20px;border-radius:14px;font-weight:bold;width:100%;margin-top:12px}
-.secondary{background:#302747;color:white;padding:12px 15px;border-radius:12px}
-.gold{background:var(--gold);color:#281b08}
-.danger{background:#71364a;color:white}
+body{margin:0;background:radial-gradient(circle at top,#30204f,#100d20 65%);color:#fff;font-family:Tahoma,Arial;min-height:100vh}
+.app{max-width:850px;margin:auto;padding:15px}
+header{text-align:center;padding:22px}
+.logo{font-size:48px;font-weight:bold;color:#ffc857}
+.sub{color:#aaa3bd;margin-top:8px}
+.panel{background:#1c1731;border:1px solid #ffffff18;border-radius:20px;padding:18px;margin:14px 0}
+h2{color:#ffc857;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.choice{background:#292340;color:white;padding:13px;border:1px solid #ffffff20;border-radius:13px;text-align:right}
+.choice.selected{border:2px solid #ffc857;background:#45345c}
+input,select{width:100%;padding:13px;background:#100d20;color:white;border:1px solid #ffffff30;border-radius:11px;margin:7px 0}
+button{cursor:pointer;font:inherit}
+button:disabled{cursor:not-allowed;opacity:.45}
+.primary{background:linear-gradient(110deg,#8055e8,#a46cf0);color:white;padding:14px;border:0;border-radius:13px;width:100%;margin-top:10px;font-weight:bold}
+.secondary{background:#302747;color:white;border:0;padding:12px;border-radius:11px}
 .hidden{display:none!important}
-.muted{color:var(--muted);font-size:13px}
-.room-code{font-size:32px;letter-spacing:5px;color:var(--gold);font-weight:bold;text-align:center;padding:12px}
-.player{background:#292340;padding:11px;border-radius:12px;margin:7px 0;display:flex;justify-content:space-between}
-.team-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
-.team{background:#292340;padding:13px;border-radius:14px;text-align:center}
-.team.active{outline:2px solid var(--gold)}
-.score{font-size:25px;color:var(--gold);font-weight:bold}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.timer{font-size:45px;font-weight:900;text-align:center;color:var(--gold);margin:12px}
-.question{font-size:23px;line-height:1.7;text-align:center;margin:20px 0}
+.muted{color:#aaa3bd;font-size:13px}
+.teamgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.team{background:#292340;padding:12px;border-radius:13px;text-align:center;transition:.2s}
+.team.active{outline:2px solid #ffc857;background:#403252}
+.score{font-size:26px;color:#ffc857;font-weight:bold}
+.timer{text-align:center;font-size:45px;color:#ffc857;font-weight:bold}
+.question{text-align:center;font-size:23px;line-height:1.7;margin:20px 0}
 .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.answer{background:#292340;border:1px solid #ffffff18;color:white;border-radius:12px;padding:13px;text-align:right}
-.answer:disabled{opacity:.55}
-.answer.found{background:#245b48;border-color:#4cbd8a;opacity:1}
-.answer.used{background:#603b32}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
-.actions button{padding:12px;border-radius:12px;background:#392d55;color:white}
-.notice{text-align:center;color:var(--gold);min-height:25px;margin:12px}
-.result-row{display:flex;justify-content:space-between;padding:12px;background:#292340;border-radius:12px;margin:8px 0}
-.footer{text-align:center;color:#756d8d;font-size:12px;padding:20px}
-@media(max-width:520px){.grid,.answers{grid-template-columns:1fr}.logo{font-size:40px}.question{font-size:20px}}
+.answer{background:#302747;color:white;padding:15px;border:1px solid #ffffff20;border-radius:12px;text-align:right;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:55px;transition:.2s}
+.answer.found{background:#205d48;border-color:#55c99b;opacity:1}
+.answer:disabled{opacity:.8}
+.answer .points{display:none;background:#ffc857;color:#241600;padding:6px 10px;border-radius:9px;font-weight:bold;white-space:nowrap}
+.answer.found .points{display:inline-block;animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.notice{text-align:center;color:#ffc857;min-height:30px;margin:12px 0;font-weight:bold}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.actions button{background:#392d55;color:white;padding:12px;border:0;border-radius:11px}
+.result{background:#292340;padding:13px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}
+.turn-label{text-align:center;color:#ffc857;margin:10px 0;font-weight:bold}
+.scoreboard-title{color:#aaa3bd;font-size:13px;margin-bottom:10px}
+@media(max-width:520px){
+ .grid,.answers{grid-template-columns:1fr}
+ .logo{font-size:40px}
+ .question{font-size:20px}
+ .teamgrid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
 <div class="app">
+
 <header>
  <div class="logo">📸 لقطة</div>
- <div class="tagline">سرعة بديهة، تحديات، ومنافسة بين الأصدقاء</div>
+ <div class="sub">لعبة التحدي والمنافسة بين الأصدقاء</div>
 </header>
 
-<section id="connection" class="panel">
- <h2>🌐 الاتصال باللعبة</h2>
- <div id="connectionStatus" class="muted">جارٍ الاتصال...</div>
-</section>
+<section id="setup">
 
-<section id="home" class="panel hidden">
- <h2>🎮 ابدأ اللعب</h2>
- <div class="field">
-  <label>اسمك داخل اللعبة</label>
-  <input id="playerName" maxlength="20" placeholder="اكتب اسمك">
- </div>
- <button class="primary" onclick="createRoom()">➕ إنشاء غرفة جديدة</button>
- <div class="field">
-  <label>رمز الغرفة</label>
-  <input id="roomInput" maxlength="6" placeholder="أدخل الرمز">
- </div>
- <button class="secondary" style="width:100%" onclick="joinRoom()">🚪 الانضمام إلى غرفة</button>
- <div class="notice" id="homeNotice"></div>
-</section>
-
-<section id="lobby" class="hidden">
  <div class="panel">
-  <h2>🏠 غرفة اللعب</h2>
-  <div class="muted">أرسل الرمز لأصدقائك حتى ينضموا إليك.</div>
-  <div class="room-code" id="roomCode">------</div>
-  <button class="secondary" style="width:100%" onclick="copyRoom()">📋 نسخ رمز الغرفة</button>
-  <h3>👥 اللاعبون</h3>
-  <div id="players"></div>
- </div>
-
- <div class="panel" id="hostSettings">
-  <h2>⚙️ إعدادات اللعبة</h2>
-  <label>نمط اللعب</label>
+  <h2>🎮 نمط اللعب</h2>
   <div class="grid" id="modes">
-   <button class="choice selected" data-mode="classic">🏆 الكلاسيكي<small>اجمع أكبر عدد من النقاط</small></button>
-   <button class="choice" data-mode="speed">⚡ التحدي السريع<small>وقت أقل</small></button>
-   <button class="choice" data-mode="gold">💰 الصندوق الذهبي<small>نقاط مضاعفة</small></button>
-   <button class="choice" data-mode="duel">🥊 واحد ضد واحد<small>فريقان</small></button>
+   <button class="choice selected" data-value="classic">🏆 الكلاسيكي</button>
+   <button class="choice" data-value="speed">⚡ التحدي السريع</button>
+   <button class="choice" data-value="gold">💰 الصندوق الذهبي</button>
+   <button class="choice" data-value="duel">🥊 واحد ضد واحد</button>
   </div>
-  <h3>✨ الإضافات</h3>
-  <div class="grid" id="extras">
-   <button class="choice selected" data-extra="steal">🕵️ سرقة النقاط</button>
-   <button class="choice selected" data-extra="double">💎 مضاعفة النقاط</button>
-   <button class="choice selected" data-extra="help">🛟 المساعدة</button>
-   <button class="choice selected" data-extra="lightning">⚡ جولة البرق</button>
-   <button class="choice selected" data-extra="final">👑 سؤال الحسم</button>
-  </div>
-  <div class="field">
-   <label>عدد الفرق</label>
-   <select id="teamCount"><option value="2">فريقان</option><option value="3">3 فرق</option><option value="4">4 فرق</option></select>
-  </div>
-  <div class="field">
-   <label>عدد الجولات</label>
-   <select id="roundCount"><option value="10" selected>10 جولات</option></select>
-  </div>
-  <div class="field">
-   <label>وقت الإجابة</label>
-   <select id="timeLimit"><option value="15">15 ثانية</option><option value="30" selected>30 ثانية</option><option value="45">45 ثانية</option><option value="60">60 ثانية</option></select>
-  </div>
-  <div class="field">
-   <label>فئة الأسئلة</label>
-   <select id="category">
-    <option value="all">كل الفئات</option>
-    <option value="food">الأكل</option>
-    <option value="sports">الرياضة</option>
-    <option value="countries">الدول</option>
-    <option value="animals">الحيوانات</option>
-    <option value="tech">التقنية والذكاء الاصطناعي</option>
-    <option value="games">الألعاب</option>
-    <option value="general">معلومات عامة</option>
-    <option value="fun">أسئلة متنوعة ومضحكة</option>
-    <option value="cars">السيارات</option>
-   </select>
-  </div>
-  <button class="primary" onclick="startOnlineGame()">🚀 ابدأ اللعبة</button>
  </div>
+
  <div class="panel">
-  <div id="waitingMessage" class="muted">بانتظار بدء اللعبة...</div>
+  <h2>✨ الإضافات</h2>
+  <div class="grid" id="extras">
+   <button class="choice selected" data-value="steal">🕵️ سرقة النقاط</button>
+   <button class="choice selected" data-value="double">💎 مضاعفة النقاط</button>
+   <button class="choice selected" data-value="help">🛟 المساعدة</button>
+   <button class="choice selected" data-value="lightning">⚡ جولة البرق</button>
+   <button class="choice selected" data-value="final">👑 سؤال الحسم</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>⚙️ إعدادات المباراة</h2>
+
+  <label>عدد الفرق</label>
+  <select id="teamCount">
+   <option value="2">فريقان</option>
+   <option value="3">3 فرق</option>
+   <option value="4">4 فرق</option>
+  </select>
+
+  <label>أسماء الفرق، افصل بينها بفاصلة</label>
+  <input id="teamNames" value="الصقور، النمور">
+
+  <label>عدد الجولات</label>
+  <select id="rounds">
+   <option>5</option><option selected>10</option>
+   <option>15</option><option>20</option><option>30</option>
+  </select>
+
+  <label>وقت الإجابة</label>
+  <select id="seconds">
+   <option value="10">10 ثوانٍ</option>
+   <option value="15">15 ثانية</option>
+   <option value="30" selected>30 ثانية</option>
+   <option value="45">45 ثانية</option>
+   <option value="60">60 ثانية</option>
+   <option value="90">90 ثانية</option>
+  </select>
+
+  <label>مستوى الأسئلة</label>
+  <select id="difficulty">
+   <option value="mixed">متنوع</option>
+   <option value="easy">سهل</option>
+   <option value="medium">متوسط</option>
+   <option value="hard">صعب</option>
+  </select>
+
+  <label>قسم الأسئلة</label>
+  <select id="category">
+   <option value="all">جميع الأقسام</option>
+   <option value="food">الأكل</option>
+   <option value="sports">الرياضة</option>
+   <option value="countries">الدول</option>
+   <option value="animals">الحيوانات</option>
+   <option value="tech">التقنية والذكاء الاصطناعي</option>
+   <option value="games">الألعاب</option>
+   <option value="general">المعلومات العامة</option>
+   <option value="fun">أسئلة مضحكة</option>
+   <option value="cars">السيارات</option>
+  </select>
+
+  <button class="primary" onclick="startGame()">🚀 ابدأ اللعبة</button>
  </div>
 </section>
 
 <section id="game" class="hidden">
+
  <div class="panel">
-  <div class="topbar">
-   <span id="roundLabel">الجولة 1</span>
-   <span id="modeLabel">الكلاسيكي</span>
+  <div class="row">
+   <b id="roundLabel">الجولة 1</b>
+   <button class="secondary" onclick="showScore()">📊 النتائج</button>
   </div>
-  <div class="team-list" id="teams"></div>
+
+  <div class="scoreboard-title">النقاط الحالية للفرق</div>
+  <div class="teamgrid" id="teams"></div>
+  <div class="turn-label" id="turnLabel"></div>
  </div>
+
  <div class="panel">
   <div class="muted" id="categoryLabel"></div>
+
   <div class="timer" id="timer">5</div>
-  <div class="muted" id="timerLabel" style="text-align:center">استعد لقراءة السؤال</div>
+  <div class="muted" id="timerText" style="text-align:center">وقت قراءة السؤال</div>
+
   <div class="question" id="question"></div>
   <div class="notice" id="notice"></div>
   <div class="answers" id="answers"></div>
+
   <div class="actions">
-   <button id="helpBtn" onclick="useHelp()">🛟 مساعدة</button>
-   <button id="doubleBtn" onclick="useDouble()">💎 مضاعفة</button>
-   <button id="stealBtn" onclick="useSteal()">🕵️ سرقة الدور</button>
-   <button onclick="skipQuestion()">⏭️ تخطي</button>
+   <button id="helpBtn" onclick="help()">🛟 مساعدة</button>
+   <button id="doubleBtn" onclick="doublePoints()">💎 مضاعفة النقاط</button>
+   <button id="stealBtn" onclick="steal()">🕵️ سرقة النقاط</button>
+   <button onclick="skip()">⏭️ تخطي السؤال</button>
   </div>
-  <button class="primary hidden" id="nextBtn" onclick="advanceRound()">السؤال التالي</button>
+
+  <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
  </div>
- <button class="secondary" style="width:100%" onclick="leaveRoom()">مغادرة الغرفة</button>
+
+ <button class="secondary" style="width:100%" onclick="endGame()">إنهاء المباراة</button>
 </section>
 
 <section id="results" class="panel hidden">
  <h2>🏆 النتائج النهائية</h2>
  <div id="finalScores"></div>
  <h2 id="winner"></h2>
- <button class="primary" onclick="location.reload()">لعبة جديدة</button>
+ <button class="primary" onclick="location.reload()">🔄 مباراة جديدة</button>
 </section>
-<div class="footer">لقطة © لعبة جماعية للأصدقاء</div>
+
 </div>
 
-<!-- Firebase -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
 <script>
-// 1) ضع بيانات مشروع Firebase هنا
-const firebaseConfig = {
- apiKey: "ضع_API_KEY_هنا",
- authDomain: "ضع_PROJECT_ID.firebaseapp.com",
- databaseURL: "https://ضع_PROJECT_ID-default-rtdb.firebaseio.com",
- projectId: "ضع_PROJECT_ID",
- appId: "ضع_APP_ID_هنا"
+const categories={
+ food:{name:"الأكل",items:["الكبسة","المندي","المقلوبة","المنسف","الجريش","الكشري","المجبوس","المسخن","الفلافل","المعصوب","الشاورما","الفطائر","البيتزا","المعكرونة","الأرز","السمبوسة","الفتوش","التبولة","الحمص","الفول"]},
+ sports:{name:"الرياضة",items:["كرة القدم","كرة السلة","كرة الطائرة","التنس","كرة اليد","السباحة","الجري","الملاكمة","الكاراتيه","الجودو","الهوكي","الرجبي","البيسبول","ركوب الخيل","الدراجات","رفع الأثقال","الغولف","تنس الطاولة","الرماية","التزلج"]},
+ countries:{name:"الدول",items:["السعودية","اليمن","مصر","العراق","الأردن","الإمارات","قطر","الكويت","عمان","المغرب","الجزائر","تونس","ليبيا","السودان","لبنان","سوريا","البحرين","فلسطين","تركيا","اليابان"]},
+ animals:{name:"الحيوانات",items:["الأسد","النمر","الفيل","الزرافة","القرد","الدب","الذئب","الثعلب","الغزال","الفهد","الحصان","الجمل","التمساح","السلحفاة","الأرنب","الثعبان","الحوت","الدلفين","البطريق","الكنغر"]},
+ tech:{name:"التقنية والذكاء الاصطناعي",items:["الحاسوب","الهاتف","الكاميرا","الطابعة","الذكاء الاصطناعي","الروبوت","الإنترنت","الشاشة","المعالج","الذاكرة","البرمجة","بايثون","جافا","جافاسكربت","سي بلس بلس","دارت","الشبكات","التخزين السحابي","التطبيقات","قواعد البيانات"]},
+ games:{name:"الألعاب",items:["ماينكرافت","فيفا","روبلوكس","فورتنايت","جراند ثفت أوتو","ريد ديد","ريزدنت إيفل","كول أوف ديوتي","ماريو","ببجي","روكيت ليغ","أوفرواتش","فالورانت","أساسنز كريد","تومب رايدر","سونيك","تيكن","مورتال كومبات","سبايدرمان","ذا لاست أوف أس"]},
+ general:{name:"المعلومات العامة",items:["الأرض","المريخ","المشتري","زحل","عطارد","الزهرة","أورانوس","نبتون","المحيط الهادئ","المحيط الأطلسي","القمر","الشمس","الأكسجين","الذهب","الفضة","الأهرامات","الأمازون","النيل","البحر الأحمر","الصحراء الكبرى"]},
+ fun:{name:"أسئلة مضحكة",items:["قلم","كتاب","جوال","حذاء","مفتاح","وسادة","بطانية","ساعة","نظارة","مروحة","ثلاجة","ريموت","حقيبة","ملعقة","صحن","كرسي","طاولة","فرشاة","مشط","مصباح"]},
+ cars:{name:"السيارات",items:["تويوتا","مرسيدس","بي إم دبليو","هيونداي","كيا","نيسان","فورد","هوندا","لكزس","شيفروليه","بورش","فيراري","لامبورغيني","أودي","فولكس فاجن","مازدا","ميتسوبيشي","سوبارو","جيب","تسلا"]}
 };
 
-let db,auth,user=null,roomCode=null,roomRef=null,roomData=null;
-let isHost=false,roomListener=null,timerInterval=null,readInterval=null;
-let localTimer=0,lastPhase=null;
-const categoryNames={
- food:"الأكل",sports:"الرياضة",countries:"الدول",animals:"الحيوانات",
- tech:"التقنية والذكاء الاصطناعي",games:"الألعاب",general:"معلومات عامة",
- fun:"أسئلة متنوعة",cars:"السيارات"
-};
-const modeNames={classic:"الكلاسيكي",speed:"التحدي السريع",gold:"الصندوق الذهبي",duel:"واحد ضد واحد"};
-
-// بنك أسئلة تجريبي أولي.
-// يمكن إضافة مئات الأسئلة لكل فئة إلى هذا البنك لاحقاً.
-const questions=[
- {c:"food",q:"اذكر أكلة عربية مشهورة",a:["الكبسة","المندي","المقلوبة","المنسف","الجريش","الكشري","المجبوس","المسخن","الفلافل","المعصوب"]},
- {c:"sports",q:"اذكر رياضة تُلعب بالكرة",a:["كرة القدم","كرة السلة","كرة الطائرة","التنس","كرة اليد","الرجبي","البيسبول","الهوكي","كرة الماء","البولو"]},
- {c:"countries",q:"اذكر دولة عربية",a:["السعودية","اليمن","مصر","العراق","الأردن","الإمارات","قطر","الكويت","عمان","المغرب"]},
- {c:"animals",q:"اذكر حيواناً يعيش في الغابة",a:["الأسد","النمر","الفيل","الزرافة","القرد","الدب","الذئب","الثعلب","الغزال","الفهد"]},
- {c:"tech",q:"اذكر جهازاً إلكترونياً",a:["الهاتف","الحاسوب","التلفاز","الكاميرا","الطابعة","الساعة الذكية","الجهاز اللوحي","السماعة","الراوتر","جهاز الألعاب"]},
- {c:"games",q:"اذكر لعبة فيديو مشهورة",a:["ماينكرافت","فيفا","روبلوكس","فورتنايت","جراند ثفت أوتو","ريد ديد","ريزدنت إيفل","كول أوف ديوتي","ماريو","ببجي"]},
- {c:"general",q:"اذكر كوكباً في المجموعة الشمسية",a:["الأرض","المريخ","المشتري","زحل","عطارد","الزهرة","أورانوس","نبتون","بلوتو","الأرض"]},
- {c:"fun",q:"اذكر شيئاً قد تجده في حقيبة الطالب",a:["كتاب","قلم","دفتر","مسطرة","آلة حاسبة","ممحاة","مبراة","قارورة ماء","سماعات","هاتف"]},
- {c:"cars",q:"اذكر شركة سيارات مشهورة",a:["تويوتا","مرسيدس","بي إم دبليو","هيونداي","كيا","نيسان","فورد","هوندا","لكزس","شيفروليه"]},
- {c:"general",q:"اذكر محيطاً من محيطات العالم",a:["الهادئ","الأطلسي","الهندي","المتجمد الشمالي","المتجمد الجنوبي","المحيط الهادئ","المحيط الأطلسي","المحيط الهندي","الشمالي","الجنوبي"]},
- {c:"tech",q:"اذكر لغة برمجة",a:["بايثون","جافا","سي بلس بلس","جافاسكربت","سي","سي شارب","دارت","كوتلن","سويفت","روبي"]},
- {c:"sports",q:"اذكر بطولة رياضية معروفة",a:["كأس العالم","الألعاب الأولمبية","دوري أبطال أوروبا","كأس آسيا","كوبا أمريكا","ويمبلدون","كأس أمم أفريقيا","كأس العالم للأندية","أمم أوروبا","دوري أبطال آسيا"]}
+const templates=[
+ "اذكر مثالاً مشهوراً على: ",
+ "ما أحد الأمثلة المعروفة لـ ",
+ "اذكر شيئاً مرتبطاً بـ ",
+ "ما اسم أحد الأشياء التي تنتمي إلى ",
+ "اذكر مثالاً آخر من موضوع "
 ];
 
-function el(id){return document.getElementById(id)}
-function show(id){el(id).classList.remove("hidden")}
-function hide(id){el(id).classList.add("hidden")}
-function note(id,msg){el(id).textContent=msg}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+let settings={},teams=[],round=0,turn=0,current=null,used=[];
+let timer=null,reading=null,autoAdvance=null,left=0;
+let doubleOn=false,helpUsed=false,stealUsed=false;
+let finished=false,roundFinished=false,found=[];
 
-async function init(){
- try{
-  if(firebaseConfig.apiKey.startsWith("ضع_"))throw new Error("أضف بيانات Firebase أولاً");
-  firebase.initializeApp(firebaseConfig);
-  auth=firebase.auth();db=firebase.database();
-  await auth.signInAnonymously();
-  user=auth.currentUser;
-  el("connectionStatus").textContent="متصل بالخدمة ✅";
-  show("home");
- }catch(e){
-  el("connectionStatus").textContent="لم يتم الاتصال: "+e.message;
- }
-}
-init();
-
-function getName(){
- const n=el("playerName").value.trim();
- if(!n){note("homeNotice","اكتب اسمك أولاً.");return null}
- return n;
-}
-
-async function createRoom(){
- const name=getName();if(!name||!user)return;
- try{
-  let code=randomCode();
-  roomRef=db.ref("rooms/"+code);
-  const player={name,joinedAt:Date.now(),team:0};
-  const data={
-   host:user.uid,players:{[user.uid]:player},
-   status:"lobby",createdAt:Date.now()
-  };
-  await roomRef.set(data);
-  roomCode=code;isHost=true;listenRoom();
- }catch(e){note("homeNotice","تعذر إنشاء الغرفة: "+e.message)}
-}
-
-async function joinRoom(){
- const name=getName();if(!name||!user)return;
- const code=el("roomInput").value.trim().toUpperCase();
- if(!code){note("homeNotice","أدخل رمز الغرفة.");return}
- try{
-  const ref=db.ref("rooms/"+code);
-  const snap=await ref.once("value");
-  if(!snap.exists()){note("homeNotice","الغرفة غير موجودة.");return}
-  const data=snap.val();
-  if(data.status!=="lobby"){note("homeNotice","اللعبة بدأت بالفعل.");return}
-  const players=data.players||{};
-  if(Object.keys(players).length>=12){note("homeNotice","الغرفة ممتلئة.");return}
-  await ref.child("players/"+user.uid).set({name,joinedAt:Date.now(),team:0});
-  roomCode=code;roomRef=ref;isHost=false;listenRoom();
- }catch(e){note("homeNotice","تعذر الانضمام: "+e.message)}
-}
-
-function listenRoom(){
- hide("home");show("lobby");hide("game");
- el("roomCode").textContent=roomCode;
- if(roomListener)roomRef.off("value",roomListener);
- roomListener=snap=>{
-  if(!snap.exists()){alert("تم حذف الغرفة.");location.reload();return}
-  roomData=snap.val();
-  renderLobby();
-  if(roomData.status==="playing"){hide("lobby");show("game");renderGame()}
-  if(roomData.status==="finished"){showResults()}
- };
- roomRef.on("value",roomListener);
-}
-
-function renderLobby(){
- const players=roomData.players||{};
- el("players").innerHTML=Object.entries(players).map(([id,p])=>
- `<div class="player"><span>${safe(p.name)} ${id===roomData.host?"👑":""}</span><span>${id===user.uid?"أنت":""}</span></div>`
- ).join("");
- const host=roomData.host===user.uid;
- el("hostSettings").classList.toggle("hidden",!host);
- el("waitingMessage").textContent=host?"أنت قائد الغرفة. اضبط الخيارات ثم ابدأ.":"بانتظار قائد الغرفة...";
-}
-
-function copyRoom(){
- if(navigator.clipboard)navigator.clipboard.writeText(roomCode).then(()=>alert("تم نسخ رمز الغرفة"));
- else alert("رمز الغرفة: "+roomCode);
-}
+const $=id=>document.getElementById(id);
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 document.querySelectorAll("#modes .choice").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#modes .choice").forEach(x=>x.classList.remove("selected"));
  b.classList.add("selected");
 });
+
 document.querySelectorAll("#extras .choice").forEach(b=>b.onclick=()=>b.classList.toggle("selected"));
 
-function selectedMode(){return document.querySelector("#modes .selected").dataset.mode}
-function selectedExtras(){return [...document.querySelectorAll("#extras .selected")].map(x=>x.dataset.extra)}
+function selectedMode(){
+ return document.querySelector("#modes .selected").dataset.value;
+}
 
-async function startOnlineGame(){
- if(!isHost||!roomData)return;
- const players=Object.entries(roomData.players||{});
- if(players.length<2){alert("تحتاج لاعبين اثنين على الأقل.");return}
+function extras(){
+ return [...document.querySelectorAll("#extras .selected")].map(x=>x.dataset.value);
+}
+
+function has(x){
+ return settings.extras.includes(x);
+}
+
+function startGame(){
  const mode=selectedMode();
- const teamCount=mode==="duel"?2:Number(el("teamCount").value);
- const teams=Array.from({length:teamCount},(_,i)=>({name:"الفريق "+(i+1),score:0}));
- const assigned={};
- players.forEach(([id,p],i)=>assigned[id]={...p,team:i%teamCount});
- const settings={
-  mode,extras:selectedExtras(),rounds:10,
-  time:mode==="speed"?15:Number(el("timeLimit").value),
-  category:el("category").value,teamCount
+
+ settings={
+  mode,
+  extras:extras(),
+  rounds:Number($("rounds").value),
+  seconds:mode==="speed"?Math.min(15,Number($("seconds").value)):Number($("seconds").value),
+  difficulty:$("difficulty").value,
+  category:$("category").value
  };
- const state={
-  status:"playing",host:user.uid,players:assigned,settings,teams,
-  round:0,turn:0,phase:"reading",question:null,
-  used:[],found:[],doubleActive:false,helpUsed:false,
-  stealUsed:false,deadline:Date.now()+5000,notice:"استعدوا!",
-  submissions:{}
- };
- await roomRef.update(state);
- await publishQuestion(state);
+
+ let names=$("teamNames").value.split(/[،,]/).map(x=>x.trim()).filter(Boolean);
+ let count=mode==="duel"?2:Number($("teamCount").value);
+
+ while(names.length<count)names.push("الفريق "+(names.length+1));
+
+ teams=names.slice(0,count).map(name=>({name,score:0}));
+ round=0;
+ turn=0;
+ used=[];
+ finished=false;
+
+ $("setup").classList.add("hidden");
+ $("results").classList.add("hidden");
+ $("game").classList.remove("hidden");
+
+ nextRound();
 }
 
-async function publishQuestion(state){
- if(!isHost)return;
- let pool=questions.map((q,i)=>({...q,index:i})).filter(q=>
- (state.settings.category==="all"||q.c===state.settings.category)&&
- !(state.used||[]).includes(q.index)
- );
+function getQuestion(){
+ let keys=settings.category==="all"?Object.keys(categories):[settings.category];
+
+ let pool=keys.flatMap(k=>questions[k].filter(q=>
+  !used.includes(q.id)&&
+  (settings.difficulty==="mixed"||q.difficulty===settings.difficulty)
+ ));
+
  if(!pool.length){
-  state.used=[];
-  pool=questions.map((q,i)=>({...q,index:i})).filter(q=>
-   state.settings.category==="all"||q.c===state.settings.category
-  );
+  used=[];
+  pool=keys.flatMap(k=>questions[k]);
  }
+
  const q=pool[Math.floor(Math.random()*pool.length)];
- const used=[...(state.used||[]),q.index];
- const lightning=state.settings.extras.includes("lightning")&&Math.random()<.25;
- const final=state.settings.extras.includes("final")&&state.round===state.settings.rounds-1;
- const gold=state.settings.mode==="gold";
- const duration=lightning?10:state.settings.time;
- const newState={
-  ...state,used,question:{c:q.c,q:q.q,a:shuffle(q.a)},
-  phase:"reading",found:[],submissions:{},
-  doubleActive:gold,helpUsed:false,stealUsed:false,
-  deadline:Date.now()+5000,
-  notice:final?"👑 سؤال الحسم!":lightning?"⚡ جولة البرق!":gold?"💎 جولة الصندوق الذهبي!":"اقرؤوا السؤال!",
-  duration,lightning,final
- };
- await roomRef.update(newState);
+ used.push(q.id);
+ return q;
 }
 
-function renderGame(){
- if(!roomData||!roomData.settings)return;
- const s=roomData,me=s.players[user.uid];
- el("roundLabel").textContent=`الجولة ${s.round+1} من ${s.settings.rounds}`;
- el("modeLabel").textContent=modeNames[s.settings.mode];
- el("categoryLabel").textContent="الفئة: "+(categoryNames[s.question?.c]||"");
- el("question").textContent=s.question?.q||"";
- el("notice").textContent=s.notice||"";
- el("timerLabel").textContent=s.phase==="reading"?"وقت قراءة السؤال":s.phase==="answer"?"وقت الإجابة":"انتهت الجولة";
- el("nextBtn").classList.toggle("hidden",!isHost||s.phase!=="done");
- el("nextBtn").textContent=s.round===s.settings.rounds-1?"عرض النتائج":"السؤال التالي";
- renderTeams();
- renderAnswers();
- updateTimer();
- const mine=me&&s.teams[me.team];
- el("helpBtn").disabled=!s.settings.extras.includes("help")||s.helpUsed||s.phase!=="answer";
- el("doubleBtn").disabled=!s.settings.extras.includes("double")||s.doubleActive||s.phase!=="answer";
- el("stealBtn").disabled=!s.settings.extras.includes("steal")||s.stealUsed||s.phase!=="answer";
+/*
+ بنك الأسئلة الحالي تجريبي وقابل للتوسعة.
+ النقاط مرتبطة بكل إجابة قبل خلط ترتيب عرضها.
+ ترتيب القائمة يمثل تقديرًا تقريبيًا لشيوع الإجابات،
+ وليس نتيجة استطلاع حقيقي.
+*/
+const questions={};
+
+for(const [key,cat] of Object.entries(categories)){
+ questions[key]=[];
+
+ for(let i=0;i<500;i++){
+  const item=cat.items[i%cat.items.length];
+  const template=templates[Math.floor(i/cat.items.length)%templates.length];
+  const cycle=Math.floor(i/(cat.items.length*templates.length))+1;
+
+  const answers=cat.items.map((text,index)=>{
+   const rarity=index/(cat.items.length-1);
+   return {
+    text,
+    points:Math.round(10+rarity*90)
+   };
+  });
+
+  questions[key].push({
+   id:key+"-"+i,
+   category:key,
+   difficulty:["easy","medium","hard"][i%3],
+   question:template+item+"؟",
+   answers:shuffle(answers),
+   cycle
+  });
+ }
 }
 
 function renderTeams(){
- const s=roomData;
- el("teams").innerHTML=s.teams.map((t,i)=>
- `<div class="team ${i===s.turn?'active':''}"><b>${safe(t.name)}</b><div class="score">${t.score}</div><small>نقطة</small></div>`
- ).join("");
+ $("teams").innerHTML=teams.map((t,i)=>`
+ <div class="team ${i===turn?"active":""}">
+  <b>${esc(t.name)}</b>
+  <div class="score">${t.score}</div>
+  <small>نقطة</small>
+ </div>
+ `).join("");
+
+ $("turnLabel").textContent="🎯 دور: "+teams[turn].name;
 }
 
-function renderAnswers(){
- const s=roomData,q=s.question;
- if(!q)return;
- const me=s.players[user.uid];
- const already=!!(s.submissions&&s.submissions[user.uid]);
- el("answers").innerHTML=q.a.map((a,i)=>{
-  const found=(s.found||[]).includes(i);
-  return `<button class="answer ${found?'found':''}" ${s.phase!=="answer"||already||found?"disabled":""} onclick="submitAnswer(${i})"><b>${i+1}.</b> ${safe(a)}</button>`;
- }).join("");
-}
+function nextRound(){
+ clearInterval(timer);
+ clearInterval(reading);
+ clearTimeout(autoAdvance);
 
-function updateTimer(){
- clearInterval(timerInterval);
- const s=roomData;
- if(!s||!s.deadline)return;
- function tick(){
-  const left=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));
-  el("timer").textContent=left;
-  if(left<=0&&isHost){
-   if(s.phase==="reading")beginAnswerPhase();
-   else if(s.phase==="answer")finishOnlineTurn("انتهى الوقت!");
-  }
+ if(round>=settings.rounds){
+  endGame();
+  return;
  }
- tick();timerInterval=setInterval(tick,250);
+
+ roundFinished=false;
+ current=getQuestion();
+ found=[];
+ doubleOn=settings.mode==="gold";
+ helpUsed=false;
+ stealUsed=false;
+
+ const lightning=has("lightning")&&Math.random()<.25;
+ const final=has("final")&&round===settings.rounds-1;
+
+ left=lightning?10:settings.seconds;
+
+ $("roundLabel").textContent=`الجولة ${round+1} من ${settings.rounds}`;
+ $("categoryLabel").textContent="القسم: "+categories[current.category].name;
+ $("question").textContent=current.question;
+ $("notice").textContent=final?"👑 سؤال الحسم!":lightning?"⚡ جولة البرق!":doubleOn?"💎 الجولة مضاعفة!":"";
+ $("answers").innerHTML="";
+ $("timer").textContent="5";
+ $("timerText").textContent="اقرأ السؤال";
+ $("nextBtn").classList.add("hidden");
+
+ renderTeams();
+ updateButtons();
+
+ let n=5;
+
+ reading=setInterval(()=>{
+  n--;
+  $("timer").textContent=n;
+
+  if(n<=0){
+   clearInterval(reading);
+   showAnswers();
+   startTimer();
+  }
+ },1000);
 }
 
-async function beginAnswerPhase(){
- if(!isHost||roomData.phase!=="reading")return;
- const duration=roomData.duration||roomData.settings.time;
- await roomRef.update({
-  phase:"answer",deadline:Date.now()+duration*1000,
-  notice:roomData.lightning?"⚡ جولة البرق!":"ابدأوا الإجابة!"
+function showAnswers(){
+ $("timerText").textContent="الوقت المتبقي";
+
+ $("answers").innerHTML=current.answers.map((a,i)=>`
+  <button class="answer" id="a${i}" onclick="choose(${i})">
+   <span>${i+1}. ${esc(a.text)}</span>
+   <span class="points"></span>
+  </button>
+ `).join("");
+}
+
+function startTimer(){
+ timer=setInterval(()=>{
+  if(roundFinished)return;
+
+  left--;
+  $("timer").textContent=left;
+
+  if(left<=0){
+   finish("⏰ انتهى الوقت!");
+  }
+ },1000);
+}
+
+function choose(i){
+ if(finished||roundFinished||found.includes(i))return;
+
+ const answer=current.answers[i];
+ const team=teams[turn];
+
+ let points=answer.points;
+
+ if(doubleOn)points*=2;
+
+ if(settings.mode==="gold")points*=2;
+
+ if(has("final")&&round===settings.rounds-1)points*=2;
+
+ team.score+=points;
+ found.push(i);
+
+ const button=$("a"+i);
+ button.classList.add("found");
+ button.disabled=true;
+
+ button.querySelector(".points").textContent="+"+points;
+
+ $("notice").textContent="🎉 "+team.name+" حصل على +"+points+" نقطة!";
+
+ // تحديث النقاط مباشرة بعد الإجابة
+ renderTeams();
+
+ // الانتقال للفريق التالي بعد كل ضغطة
+ turn=(turn+1)%teams.length;
+ renderTeams();
+
+ // إذا تم كشف جميع الإجابات، تنتهي الجولة تلقائيًا
+ if(found.length===current.answers.length){
+  finish("🏆 تم كشف جميع الإجابات!");
+ }
+}
+
+function finish(message){
+ if(roundFinished)return;
+
+ roundFinished=true;
+
+ clearInterval(timer);
+ clearInterval(reading);
+
+ document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+
+ $("notice").textContent=message;
+ $("timerText").textContent="انتهت الجولة";
+ $("timer").textContent="0";
+
+ // عرض زر التالي كخيار احتياطي
+ $("nextBtn").classList.remove("hidden");
+ $("nextBtn").textContent=round===settings.rounds-1?"عرض النتائج":"السؤال التالي";
+
+ // الانتقال التلقائي بعد إظهار النتيجة
+ autoAdvance=setTimeout(()=>{
+  nextQuestion();
+ },2500);
+}
+
+function nextQuestion(){
+ if(finished)return;
+
+ clearTimeout(autoAdvance);
+ round++;
+ nextRound();
+}
+
+function updateButtons(){
+ $("helpBtn").disabled=!has("help")||helpUsed;
+ $("doubleBtn").disabled=!has("double")||doubleOn;
+ $("stealBtn").disabled=!has("steal")||stealUsed||teams.length<2;
+}
+
+function help(){
+ if(roundFinished||helpUsed||!has("help"))return;
+
+ helpUsed=true;
+
+ let remaining=current.answers
+  .map((a,i)=>i)
+  .filter(i=>!found.includes(i));
+
+ shuffle(remaining).slice(0,3).forEach(i=>{
+  const b=$("a"+i);
+  if(b){
+   b.disabled=true;
+   b.style.opacity=".25";
+  }
  });
+
+ $("notice").textContent="🛟 تم استبعاد 3 اختيارات";
+ updateButtons();
 }
 
-async function submitAnswer(i){
- const s=roomData,me=s.players[user.uid];
- if(!me||s.phase!=="answer"||s.submissions?.[user.uid])return;
- if(s.found?.includes(i))return;
- const points=(10-i)*(s.doubleActive?2:1);
- const team=me.team;
- const updates={};
- updates["submissions/"+user.uid]={answer:i,points,team};
- updates["found"]= [...(s.found||[]),i];
- updates["teams/"+team+"/score"]=s.teams[team].score+points;
- updates["notice"]=me.name+" حصل على "+points+" نقطة!";
- await roomRef.update(updates);
- const total=(s.found||[])
+function doublePoints(){
+ if(roundFinished||doubleOn||!has("double"))return;
+
+ doubleOn=true;
+ $("notice").textContent="💎 الإجابات القادمة مضاعفة!";
+ updateButtons();
+}
+
+function steal(){
+ if(roundFinished||stealUsed||!has("steal")||teams.length<2)return;
+
+ const currentTeam=teams[turn];
+
+ const opponents=teams
+  .map((t,i)=>({team:t,index:i}))
+  .filter(x=>x.index!==turn&&x.team.score>0)
+  .sort((a,b)=>b.team.score-a.team.score);
+
+ if(!opponents.length){
+  $("notice").textContent="لا توجد نقاط يمكن سرقتها حاليًا";
+  return;
+ }
+
+ const victim=opponents[0].team;
+ const stolen=Math.min(20,victim.score);
+
+ victim.score-=stolen;
+ currentTeam.score+=stolen;
+
+ stealUsed=true;
+
+ $("notice").textContent="🕵️ سرق "+currentTeam.name+" "+stolen+" نقطة من "+victim.name;
+
+ renderTeams();
+ updateButtons();
+}
+
+function skip(){
+ if(roundFinished)return;
+
+ if(confirm("هل تريد تخطي السؤال؟")){
+  finish("⏭️ تم تخطي السؤال!");
+ }
+}
+
+function showScore(){
+ alert(teams.map(t=>t.name+": "+t.score+" نقطة").join("\n"));
+}
+
+function endGame(){
+ clearInterval(timer);
+ clearInterval(reading);
+ clearTimeout(autoAdvance);
+
+ finished=true;
+
+ $("game").classList.add("hidden");
+ $("results").classList.remove("hidden");
+
+ const ranking=[...teams].sort((a,b)=>b.score-a.score);
+
+ $("finalScores").innerHTML=ranking.map((t,i)=>`
+  <div class="result">
+   <span>${["🥇","🥈","🥉","🏅"][i]||"🏅"} ${esc(t.name)}</span>
+   <b>${t.score} نقطة</b>
+  </div>
+ `).join("");
+
+ const winners=ranking.filter(t=>t.score===ranking[0].score);
+
+ $("winner").textContent=winners.length>1
+  ?"🤝 تعادل بين "+winners.map(t=>t.name).join(" و ")
+  :"🏆 الفائز: "+ranking[0].name;
+
+ try{
+  const old=JSON.parse(localStorage.getItem("laqtaScores")||"[]");
+  old.push({date:new Date().toLocaleString("ar"),ranking});
+  localStorage.setItem("laqtaScores",JSON.stringify(old.slice(-30)));
+ }catch(e){}
+}
+</script>
+</body>
+</html>
